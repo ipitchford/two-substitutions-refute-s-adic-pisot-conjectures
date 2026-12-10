@@ -1,0 +1,8 @@
+Release replay environment (10 December 2026)
+OS: macOS 27.2.1 (build 26B131), arm64
+Standard-library checks: CPython 3.14.7 (/opt/homebrew/bin/python3); any Python 3.9 or later suffices
+Figures: uv 0.10.4; CPython 3.12.11; numpy 2.4.2; matplotlib 3.10.8 (code/requirements.txt)
+Threads: OMP_NUM_THREADS=OPENBLAS_NUM_THREADS=MKL_NUM_THREADS=VECLIB_MAXIMUM_THREADS=1
+PDF: latexmk 4.88; pdfTeX 3.141592653-2.6-1.40.29 (TeX Live 2026); no BibTeX (bibliography inside manuscript.tex)
+CI: GitHub Actions ubuntu-latest, CPython 3.12 (standard-library checks only)
+Not a locked container.

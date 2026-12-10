@@ -1,0 +1,2 @@
+walk: peak log y over stage 0 = 52.97, log x at end of stage 0 = -2.901
+subtile sample: 7921 points of type 0; occupied 1x4 boxes cover area 8348; lattice covolume 3.8019

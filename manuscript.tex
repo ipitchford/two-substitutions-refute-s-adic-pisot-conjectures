@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm,array,booktabs,graphicx,xcolor}
+\usepackage[margin=25mm,headheight=15pt]{geometry}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{1B3842}
+\definecolor{accent}{HTML}{8F3947}
+\definecolor{teal}{HTML}{146E68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=accent,pdftitle={Two substitutions on three letters that refute two S-adic Pisot conjectures},pdfauthor={Anonymous}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\sffamily\color{teal} SYMBOLIC DYNAMICS}\rhead{\footnotesize\sffamily\color{ink} Two substitutions against two $S$-adic Pisot conjectures}
+\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\Q}{\mathbb Q}
+\newcommand{\one}{\mathbf 1}\newcommand{\e}{\mathbf e}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Leb}{\operatorname{Leb}}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\setlength{\emergencystretch}{2em}\allowdisplaybreaks\renewcommand{\labelitemi}{$\bullet$}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent} EVIDENCE PRESS -- RESEARCH PAPER\hfill AUTHOR: ANONYMOUS}
+\par\vspace{1.0em}
+\noindent{\LARGE\bfseries\color{ink}Two substitutions on three letters that refute\\[3pt] two $S$-adic Pisot conjectures\par}
+\medskip
+\noindent\textit{A rectangle inside one Rauzy subtile, and torus fibres that are not points}
+\par\smallskip\noindent{\small Version 0.1.0-candidate. DOI \href{https://doi.org/10.5281/zenodo.25068130}{10.5281/zenodo.25068130}.}
+\par\medskip\hrule\medskip
+
+\noindent\textbf{Abstract.}
+A substitution rewrites each letter as a word. Applying a sequence of substitutions builds long words whose letter counts are governed by products of integer matrices. Two published conjectures, by Berth\'e, Steiner and Thuswaldner (Annales de l'Institut Fourier, 2019, Conjecture~3.5) and by Arnoux, Berth\'e, Minervino, Steiner and Thuswaldner (arXiv 2508.16441, Conjecture~18.1), predict that, under contraction or balance hypotheses on these matrices, the resulting symbolic system is a rotation of a torus in disguise and its Rauzy fractal tiles the plane. An earlier Evidence Press release refuted both statements with infinitely many substitutions on two letters and left open whether finitely many substitutions on three or more letters suffice. We answer this: two fixed substitutions on three letters suffice to refute both. Their incidence matrices are the squares $U^2$ and $(U-I)^6U^{-2}$ of polynomials in one symmetric integer matrix $U$, so they commute. With runs of $60\cdot8^j$ and $100\cdot8^j$ rules, all hypotheses of both conjectures hold, yet one Rauzy subtile contains a rectangle whose area is more than $10^{19}$ times the area of a lattice cell; neither predicted tiling exists. With a second, much larger schedule over the same two substitutions, the measure of the system does not concentrate on single points over the torus, so the spectrum is not purely discrete; the eigenvalue group is computed exactly, the conclusion holds for every choice of letter orders, and for sorted images the system is linearly recurrent and factor balanced, with a nonzero singular continuous spectral component. For the equal runs that first suggested these matrices we prove only that the torus explains, asymptotically, all of the logarithmic information in long words; their spectral type remains open. The paper is AI-assisted and internally checked; it is not peer reviewed and not formally verified.
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+This section explains, without technical prerequisites, what a substitution and a Rauzy fractal are, what the two conjectures predict, what was known, and what is new here. Precise definitions follow in Section~\ref{sec:setting}.
+
+\subsection{Words built by substitution}
+A \emph{substitution} on the alphabet $\{0,1,2\}$ replaces each letter by a nonempty word. For example $0\mapsto 001112$, $1\mapsto 000111111\,2222$, $2\mapsto 0111122222$. Applied to a word, it replaces every letter at once. Repeating one substitution, or applying a changing sequence $\sigma_0,\sigma_1,\sigma_2,\dots$ of them (an \emph{$S$-adic} or \emph{directive} sequence), produces longer and longer words, and in the limit an infinite word. Its letter counts only depend on the \emph{incidence matrices}: column $i$ of the matrix of $\sigma$ counts the letters of the image of $i$. The order of the letters inside each image is forgotten by the matrix.
+
+The classical example is the Fibonacci substitution $a\mapsto ab$, $b\mapsto a$. Its limit word records which of two arcs of a circle one visits when turning the circle repeatedly by a fixed irrational angle. A rotation is the simplest possible dynamics, with \emph{pure discrete spectrum}: every observable is a superposition of pure frequencies. The \emph{Pisot substitution conjecture} predicts the same rotational structure for every substitution whose matrix has one eigenvalue larger than one and all others inside the unit disc (a Pisot matrix), with irreducible characteristic polynomial and determinant $\pm1$; then the rotation acts on a torus of dimension one less than the number of letters.
+
+\subsection{The Rauzy fractal and its tiling}
+Rauzy's geometric picture explains why. Walk on the integer lattice $\Z^3$: for each letter of the limit word take one unit step in the direction of that letter. The walk stays within bounded distance of a line, the frequency line. Project its vertices along this line onto a plane. The closure of the projected points is the \emph{Rauzy fractal}; the points reached just before the letter $i$ form the \emph{subtile} of $i$. If the translates of the three subtiles by a lattice tile the plane, each point of the plane being covered exactly once (up to measure zero), then the shift on the word is a rotation of the two-dimensional torus (plane modulo lattice). A tiling forces a simple measure identity: \emph{the total area of the subtiles equals the area of one lattice cell}. This identity is what our first counterexample violates; Figure~\ref{fig:subtile} in Section~\ref{sec:rectangle} shows sampled points of one subtile that are spread far beyond one lattice cell.
+
+\subsection{The two conjectures and what was known}
+For changing sequences of substitutions, Berth\'e, Steiner and Thuswaldner \cite[Conjecture~3.5]{BST} conjectured the tiling and a measurable conjugacy to a torus translation for every primitive, algebraically irreducible, recurrent sequence of unimodular substitutions whose language is balanced. Arnoux, Berth\'e, Minervino, Steiner and Thuswaldner \cite[Conjecture~18.1]{ABMST} replaced balance by a local Pisot condition on singular values and a mild growth condition, and conjectured the tiling condition and pure discrete spectrum. Both statements allow finitely or infinitely many distinct substitutions. Their exact hypotheses are recalled in Section~\ref{sec:setting} and checked in Table~\ref{tab:hyp}.
+
+An earlier Evidence Press release \cite{EP}, also AI-assisted and not peer reviewed, showed that both statements fail with \emph{infinitely many} substitutions on two letters, and proved the form of the conjecture that assumes one balance constant valid along suitable returns (Property PRICE of \cite{BST}); finite families with uniform positivity and uniformly contracting products, and finite families on two letters, also give torus translations there (for two letters see also \cite{BMST}). It left open whether \emph{finitely many} substitutions on three or more letters can violate the hypotheses-as-stated. Counterexamples of Arnoux--Rauzy type \cite{CFM} are not counterexamples here, because their languages are not balanced.
+
+\subsection{Results}
+Throughout, $d$ and $e$ are two substitutions on $\{0,1,2\}$ whose incidence matrices are
+\begin{equation}\label{eq:DE}
+ D=\begin{pmatrix}2&3&1\\3&6&4\\1&4&5\end{pmatrix},
+ \qquad E=\begin{pmatrix}5&0&4\\0&9&4\\4&4&5\end{pmatrix}.
+\end{equation}
+The order of the letters inside each image is arbitrary but fixed. Both matrices are polynomials in the symmetric matrix $U$ of~\eqref{eq:U} below: $D=U^2$ and $E=(U-I)^6U^{-2}$. Hence they commute, have determinant one and share their eigenvectors. Each has one direction it expands strongly (the frequency direction) and two \emph{transverse} directions, of which $D$ contracts one and expands the other, while $E$ does the reverse. A schedule of runs of $d$ and $e$ therefore moves two transverse log-multipliers up and down (Figure~\ref{fig:walk}); every result below is a statement about how these two numbers are scheduled.
+
+\begin{theorem}[Tiling fails]\label{thm:A}
+For $j=0,1,2,\ldots$ let $T_j=60\cdot 8^j$, and form the directive sequence by concatenating the stages
+\[
+ d^{\,T_j}\,e^{\,5T_j/3}\,C_j ,
+\]
+where $C_j$ repeats the first $j$ substitutions of the sequence ($C_0$ is empty). Extend it to the past by $\dots dede$. Then the one-sided sequence satisfies every hypothesis of \cite[Conjecture~3.5]{BST}, the two-sided sequence satisfies every hypothesis of \cite[Conjecture~18.1]{ABMST}, and the level-zero Rauzy subtile of the letter~$0$ contains a rectangle (in the coordinates of Section~\ref{sec:setting}) of area at least $e^{49}/4>10^{20}$, while a lattice cell has area $3.80\ldots<32$. Consequently neither the tiling of the plane in \cite{BST} nor the tiling condition by Rauzy boxes in \cite{ABMST} holds, and both conjectures are false.
+\end{theorem}
+
+The proof (Section~\ref{sec:rectangle}) is elementary: during a long run of $d$ the subtile is sampled along a long interval in one transverse coordinate while the other coordinate barely moves; the following run of $e$ does the same with the roles exchanged, and the growth factor $8$ with the ratio $5:3$ of run lengths makes the next stage fill the gaps left by the previous one. Theorem~\ref{thm:A} says nothing about the spectrum of this particular schedule.
+
+\begin{theorem}[The spectrum is not purely discrete]\label{thm:B}
+There is an explicit schedule over the same two substitutions (Section~\ref{sec:schedule}), recurrent and extended to the past by $\dots dede$, with the following properties, for every choice of the letter orders in $d$ and $e$.
+\begin{enumerate}
+\item It satisfies the hypotheses of both conjectures; the shift is minimal and uniquely ergodic, with invariant measure $\mu$.
+\item The eigenvalues of the shift are exactly $\exp(2\pi i\,zu)$, $z\in\Z^{1\times3}$, where $u$ is the letter-frequency vector; the eigenfunctions span exactly the functions of a canonical two-dimensional torus factor $Z$.
+\item For Haar-almost every torus point $z$ the conditional measure $\mu_z$ of $\mu$ on the fibre over $z$ has no atoms. More precisely, for $\mu$-almost every $x$, writing $z=Z(x)$,
+\[
+ \mu_z\big(\{y: y_{-m}\cdots y_m=x_{-m}\cdots x_m\}\big)\le m^{-9/10+o(1)}\qquad(m\to\infty).
+\]
+\item Hence the spectrum is not purely discrete, and neither tiling predicted by the conjectures holds at level zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Sorted images]\label{thm:C}
+If every image of $d$ and $e$ lists its letters in increasing order, the shift of Theorem~\ref{thm:B} is in addition linearly recurrent and factor balanced, and it has no absolutely continuous spectrum. Its spectrum therefore has a nonzero singular continuous component.
+\end{theorem}
+
+Linear recurrence of the limit word is the special case singled out in \cite[Remark~3.6]{BST}; Theorem~\ref{thm:C} shows that this special case of the conjecture also fails. It also bears on \cite[Open Problem~18.2]{ABMST}, which asks when a factor-balanced shift has pure discrete spectrum (see also \cite{EPS}).
+
+\begin{mainprop}[The equal runs]\label{prop:D}
+For the schedule $d^{\,j+J}e^{\,j+J}$ $(j\ge1)$ with short prefix copies, all hypotheses of both conjectures also hold, but the measure over each torus point is concentrated on few words: at most $\exp(O(\sqrt{\log m}))$ words of length $2m+1$ occur over one phase. The torus therefore explains a share of the logarithmic information in long words that tends to one, whereas for the schedule of Theorem~\ref{thm:B} that share is at most $1/10$. Whether this schedule has pure discrete spectrum is open.
+\end{mainprop}
+
+\subsection{What is and is not claimed}
+The counterexamples refute the two conjectures \emph{as stated}. They do not touch the forms that assume balance or contraction \emph{uniformly} over starting points: in our schedules the balance constants, and the constants in the contraction bounds, cannot be chosen uniformly over starting cuts (Section~\ref{sec:limits}), and the uniform forms are theorems \cite{EP}. The schedule of Theorem~\ref{thm:B} is astronomically large: its building blocks are compositions of about $10^{34}$ elementary substitutions, repeated $10^{200}$ and about $10^{235}$ times inside one stage, and its parameters are certified by exact integer arithmetic rather than by simulation. Theorem~\ref{thm:A} uses small runs but makes no spectral claim. The original equal-run schedule, which numerical experiments had suggested, is not resolved. No claim of priority is made.
+
+\step{Roadmap}
+Section~\ref{sec:setting} fixes definitions, recalls the two conjectures and sets up coordinates; Table~\ref{tab:hyp} lists every hypothesis and where it is verified, and Table~\ref{tab:notation} lists the notation. Section~\ref{sec:rectangle} proves Theorem~\ref{thm:A}. Sections~\ref{sec:torus}--\ref{sec:fibres} prove Theorem~\ref{thm:B}: the torus factor and its eigenvalues (Section~\ref{sec:torus}), the schedule (Section~\ref{sec:schedule}), a smoothing estimate (Section~\ref{sec:smoothing}) and the conclusion that the torus forgets information (Section~\ref{sec:fibres}). Section~\ref{sec:sorted} proves Theorem~\ref{thm:C}. Section~\ref{sec:scope} treats the equal runs and open questions. Appendix~\ref{app:smooth} proves the one-dimensional smoothing lemma, and Appendix~\ref{app:code} describes what the accompanying programs check.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.92\linewidth]{fig-walk.pdf}
+\caption{The two transverse log-multipliers $\log x_n,\log y_n$ (defined in Section~\ref{sec:setting}) along the first two stages of the schedule of Theorem~\ref{thm:A}. Each $d$ rule lowers $\log x$ by $\alpha\approx3.24$ and raises $\log y$ by $\beta\approx0.88$; each $e$ rule raises $\log x$ by $\gamma\approx1.91$ and lowers $\log y$ by $\varphi\approx4.42$. Both curves eventually tend to $-\infty$ (the local Pisot condition), but each makes a long excursion upwards in every stage, and these excursions are what the proof exploits. Floating point; computed by \texttt{code/figures.py}.}
+\label{fig:walk}
+\end{figure}
+
+\section{Setting, hypotheses and coordinates}\label{sec:setting}
+This section gives the definitions needed to state the conjectures exactly, the algebra of the two matrices, and the formula that expresses points of a Rauzy fractal through an ``address''. Everything here applies to every schedule built from $d$ and $e$.
+
+\subsection{Substitutions, languages and subtiles}
+For a word $w$ let $\ell(w)\in\Z^3$ count its letters. A substitution $\sigma$ has incidence matrix $M_\sigma$ with column $i$ equal to $\ell(\sigma(i))$, so $\ell(\sigma(w))=M_\sigma\ell(w)$; $\sigma$ is \emph{unimodular} if $|\det M_\sigma|=1$. For a directive sequence $\boldsymbol\sigma=(\sigma_n)_{n\ge0}$ write $M_n=M_{\sigma_n}$, $P_{r,n}=M_r\cdots M_{n-1}$ and $P_n=P_{0,n}$; products act on the rightmost letter first. A \emph{cut} is an index $n$, marking the position after the first $n$ rules of the directive sequence. The \emph{language} $L_{\boldsymbol\sigma}$ is the set of factors of the words $\sigma_0\cdots\sigma_{n-1}(i)$. The \emph{supertile} of level $n$ and type $i$ is $\sigma_0\cdots\sigma_{n-1}(i)$; its length is $h_n(i)=(\one^tP_n)_i$.
+
+Following \cite{BST}, the sequence is \emph{primitive} if for each $k$ some $P_{k,\ell}$ is positive; \emph{recurrent} if every initial block $(\sigma_0,\dots,\sigma_{\ell-1})$ reappears as $(\sigma_n,\dots,\sigma_{n+\ell-1})$ for some $n\ge1$; \emph{algebraically irreducible} if for each $k$ the characteristic polynomial of $P_{k,\ell}$ is irreducible over $\Q$ for all sufficiently large $\ell$. A language is \emph{$C$-balanced} if $\big||u|_i-|v|_i\big|\le C$ for all letters $i$ and all words $u,v$ in it of equal length, and \emph{balanced} if this holds for some $C$. A \emph{limit word} is an infinite word $\omega=\omega^{(0)}$ with $\omega^{(n)}=\sigma_n(\omega^{(n+1)})$ for all $n$.
+
+Let $u$ be the generalised right eigenvector ($\bigcap_n P_n\R^3_{\ge0}=\R_{\ge0}u$) and let $\pi$ denote projection along $u$ onto the plane $H=\one^\perp$ of vectors with coordinate sum zero. The \emph{Rauzy fractal} and its \emph{subtiles} are the closures
+\[
+ \mathcal R=\overline{\{\pi\ell(p): p \text{ a prefix of a limit word}\}},\qquad
+ \mathcal R(i)=\overline{\{\pi\ell(p): pi \text{ a prefix of a limit word}\}}.
+\]
+The collection $\mathcal C=\{x+\mathcal R(i): x\in\Z^3\cap H,\ i\in\{0,1,2\}\}$ is the object of the plane tiling in \cite{BST}. In \cite[Definition~12.1]{ABMST} the subtile at level $n$ is the closure of the projections $\pi_n\ell(p)$ over the prefixes $p$ with $pi$ a prefix of $\sigma_n\cdots\sigma_{m-1}(b)$ for infinitely many $m$; the \emph{Rauzy box} of type $i$ is $\tilde\pi_n[0,\e_i]-\mathcal R_n(i)$ \cite[Definition~12.5]{ABMST}, where $\tilde\pi_n$ projects onto the line $\R u$ along the plane orthogonal to the generalised left eigenvector $v$; and the \emph{tiling condition} \cite[Definition~12.6]{ABMST} asks that the $\Z^3$-translates of the boxes tile $\R^3$ at \emph{every} level $n\in\Z$.
+
+\subsection{The two conjectures}
+\noindent\textbf{Conjecture 3.5 of \cite{BST}.} \emph{Let $S$ be a finite or infinite set of unimodular substitutions on a finite alphabet and let $\boldsymbol\sigma\in S^{\mathbb N}$ be primitive, algebraically irreducible and recurrent, with balanced language $L_{\boldsymbol\sigma}$. Then $\mathcal C$ forms a tiling of $\one^\perp$, and the $S$-adic shift is measurably conjugate to a translation on the torus; in particular its spectrum is purely discrete.}
+
+\smallskip\noindent\textbf{Conjecture 18.1 of \cite{ABMST}.} \emph{Let $\boldsymbol\sigma\in S^{\Z}$ be a primitive sequence of unimodular substitutions satisfying the local Pisot condition and $\lim_{n\to\infty}\frac1n\log\norm{M_n}=0$. Then the tiling condition holds, and the shift has pure discrete spectrum.}
+
+\smallskip
+Here the local Pisot condition \cite[Definition~7.9]{ABMST} is $\limsup_{n\to\infty}\frac1n\log\delta_2(P_n)<0$, where $\delta_1\ge\delta_2\ge\delta_3$ are the singular values. Neither of our schedules has Lyapunov exponents, because the proportion of $d$ rules oscillates from stage to stage, so they do not satisfy the stronger condition of \cite[Definition~7.11]{ABMST}; Conjecture~18.1 does not assume it, and we do not know whether the conjectures hold under it. Both conjectures are conjunctions, so failure of the tiling alone refutes them; by \cite[Theorem~12.9 and Proposition~12.10]{ABMST} a tiling of $\one^\perp$ at level $n$ is equivalent to the box tiling at level $n$ and implies measurable conjugacy to a torus rotation, so failure of pure discrete spectrum also excludes the tilings.
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.27\linewidth}>{\raggedright\arraybackslash}p{.14\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Hypothesis & Required by & How it is verified here (all schedules over $d,e$ used in this paper)\\
+\midrule
+Finite or infinite set of unimodular substitutions & both & two substitutions, $\det D=\det E=1$ (exact; \texttt{check.py})\\
+Primitivity (future; and past in \cite{ABMST}) & both & every product of two of $D,E$ has all entries $\ge2$, although $E$ has zeros (exact)\\
+Recurrence of the directive & \cite{BST} & prefix copies $C_j$: every initial block reappears arbitrarily late (Lemma~\ref{lem:hyp})\\
+Algebraic irreducibility & \cite{BST} & every nonempty product $g(U)$ has an eigenvalue $>1$, so its characteristic polynomial is irreducible, from every cut (Lemma~\ref{lem:algebra})\\
+Balanced language $L_{\boldsymbol\sigma}$ (cut zero) & \cite{BST} & summability \eqref{eq:sum} of the transverse multipliers (Lemma~\ref{lem:hyp})\\
+Local Pisot condition (future) & \cite{ABMST} & $\delta_2(P_n)=\max(x_n,y_n)\le Ce^{-\varepsilon_0 n}$ since $P_n$ is symmetric (Lemmas~\ref{lem:algebra}, \ref{lem:hyp})\\
+$\frac1n\log\norm{M_n}\to0$ & \cite{ABMST} & only two matrices, so $\norm{M_n}$ is bounded\\
+Generalised left and right eigenvectors & \cite{ABMST} & common Perron eigenvectors of all products (Lemma~\ref{lem:algebra}); past $\dots dede$ contracts since $DE=(U-I)^6$\\
+\bottomrule
+\end{tabular}
+\caption{Hypotheses of the two conjectures and where they are verified. No hypothesis asks for balance or contraction uniformly in the starting cut, nor for uniform recurrence of the directive; our schedules violate those stronger properties (Section~\ref{sec:limits}).}
+\label{tab:hyp}
+\end{table}
+
+\subsection{The two matrices}
+Let
+\begin{equation}\label{eq:U}
+ U=\begin{pmatrix}1&1&0\\1&2&1\\0&1&2\end{pmatrix},\qquad
+ \Pi(t)=\det(tI-U)=t^3-5t^2+6t-1,\qquad w(t)=\Big(1,\;t-1,\;\frac{t-1}{t-2}\Big).
+\end{equation}
+By the rational root test $\Pi$ is irreducible; its roots are $r_1<r_2<r_3$ with $r_1\approx0.198$, $r_2\approx1.555$, $r_3\approx3.247$. Since $U$ is symmetric, $\xi=w(r_1)$, $\eta=w(r_2)$, $v=w(r_3)$ are mutually orthogonal left (and, transposed, right) eigenvectors. Put $u=v^t/(v\one)$ and $Wz=(\xi z,\eta z)\in\R^2$. Direct multiplication gives
+\[
+ D=U^2,\qquad E=(U-I)^6U^{-2},\qquad DE=ED=(U-I)^6 .
+\]
+On $(\xi,\eta)$ the transverse eigenvalues are
+\[
+ D:\ (e^{-\alpha},e^{\beta}),\qquad E:\ (e^{\gamma},e^{-\varphi}),
+\]
+with $\alpha=-2\log r_1$, $\beta=2\log r_2$, $\gamma=6\log(1-r_1)-2\log r_1$, $\varphi=2\log r_2-6\log(r_2-1)$. The program \texttt{check.py} certifies, with exact rational interval arithmetic,
+\begin{equation}\label{eq:consts}
+ 3.238<\alpha<3.239,\quad 0.882<\beta<0.883,\quad 1.913<\gamma<1.915,\quad 4.416<\varphi<4.417 .
+\end{equation}
+The Perron eigenvalues are $r_3^2\approx10.54$ for $D$ and $\lambda_E=(r_3-1)^6/r_3^2\approx12.21$ for $E$. We also use $\norm\xi_\infty,\norm\eta_\infty<2$ and $\norm v_\infty<3$, and the longest image of $d$ or $e$ has $13$ letters.
+
+\begin{lemma}[Algebra of the products]\label{lem:algebra}
+Every finite product $P$ of $a$ copies of $D$ and $b$ copies of $E$ equals $D^aE^b$, is symmetric, and has eigenvectors $u,\xi^t,\eta^t$ with eigenvalues $\lambda(P)$, $x(P)=e^{-\alpha a+\gamma b}$ and $y(P)=e^{\beta a-\varphi b}$, where $\lambda(P)>\max(x(P),y(P))$ whenever $a+b\ge1$. Its singular values are $\lambda(P)$, $x(P)$, $y(P)$. Its characteristic polynomial is irreducible over $\Q$ whenever $a+b\ge1$. Moreover $|(\xi z)(\eta z)(vz)|\ge1$ for every nonzero $z\in\Z^3$, and the coordinates of $u$ are rationally independent.
+\end{lemma}
+\begin{proof}
+Commutation and symmetry are inherited from $U$; for a symmetric matrix the singular values are the absolute values of the eigenvalues. The Perron eigenvalue of $D^aE^b$ is $e^{2.35a+2.50b}$ approximately, larger than both transverse eigenvalues. Each eigenvalue is $g(r_i)$ for one rational function $g$ with rational coefficients; if the cubic characteristic polynomial were reducible it would have a rational root $g(r_i)$, and then all three Galois conjugates $g(r_1),g(r_2),g(r_3)$ would be equal, contradicting $\lambda>x$. Since $\Pi(2)=-1$, $(r-2)^{-1}=r^2-3r$ lies in $\Z[r]$, so $\xi z,\eta z,vz$ are the three conjugates of one algebraic integer of $\Z[r_3]$; it is nonzero because a rational relation among the entries of $v$, multiplied by $r_3-2$, would give a nonzero polynomial of degree at most two vanishing at $r_3$. Its norm is a nonzero integer. The last claim is the same statement for $vz$.
+\end{proof}
+
+For a directive sequence over $d,e$ write $x_n=x(P_n)$ and $y_n=y(P_n)$ for the transverse multipliers after $n$ rules, and $\lambda_n=\lambda(P_n)$. Since all products share the eigenvector $u$, the generalised right eigenvector is $u$ at every cut, and $WP_n=\operatorname{diag}(x_n,y_n)W$.
+
+\subsection{Addresses}
+A position in a supertile of level $N$ is described by its \emph{address}: a chain of types $i_N,i_{N-1},\dots,i_0$ and decompositions $\sigma_n(i_{n+1})=p_n\,i_n\,s_n$, choosing at each level one occurrence of the child type $i_n$ in the image of the parent type $i_{n+1}$. Reading the complete supertiles before the chosen child at every level gives the letter counts of the prefix before the position:
+\begin{equation}\label{eq:address}
+ \ell(\text{prefix})=\sum_{n=0}^{N-1}P_n\,\ell(p_n),\qquad
+ W\ell(\text{prefix})=\sum_{n=0}^{N-1}\big(x_n\,\xi\ell(p_n),\ y_n\,\eta\ell(p_n)\big).
+\end{equation}
+Each $|p_n|\le12$, so $|\xi\ell(p_n)|,|\eta\ell(p_n)|<24$.
+
+\begin{lemma}[Hypotheses]\label{lem:hyp}
+Let a directive sequence over $d,e$ satisfy
+\begin{equation}\label{eq:sum}
+ \sum_{n\ge0}\big(x_n+y_n\big)<\infty,\qquad \max(x_n,y_n)\le Ce^{-\varepsilon_0 n}\ \text{for some }C,\varepsilon_0>0,
+\end{equation}
+and suppose every initial block reappears arbitrarily late. Then it is primitive, recurrent, algebraically irreducible, has balanced language, satisfies the local Pisot condition and the growth condition, and has generalised left and right eigenvectors when extended by $\dots dede$. The same holds from every fixed starting cut.
+\end{lemma}
+\begin{proof}
+Primitivity, irreducibility (Lemma~\ref{lem:algebra}) and growth are immediate, and recurrence is assumed. By \eqref{eq:address} every prefix of every supertile has $|W\ell(\text{prefix})|\le24\sum_n(x_n+y_n)$; taking differences, every factor $w$ of $L_{\boldsymbol\sigma}$ has $W\ell(w)$ bounded. Two factors of equal length have count difference in $H$, on which $W$ is injective, so the language is balanced. By Lemma~\ref{lem:algebra}, $\delta_2(P_n)=\max(x_n,y_n)$, which gives the local Pisot condition. From a fixed cut $r$, $x(P_{r,n})=x_n/x_r$ and $y(P_{r,n})=y_n/y_r$, so the same bounds hold with new constants. The past: $(DE)^k=(U-I)^{6k}$ has transverse eigenvalues $(1-r_1)^{6k},(r_2-1)^{6k}<1$, and $u$, $v$ are the Perron eigenvectors of every product.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$d,e$; $D,E$ & the two substitutions and their incidence matrices \eqref{eq:DE}\\
+$U$, $r_1<r_2<r_3$ & the symmetric matrix \eqref{eq:U} and its eigenvalues\\
+$\xi,\eta,v$; $u$ & left eigenvectors for $r_1,r_2,r_3$; frequency vector $u=v^t/(v\one)$\\
+$W$ & transverse coordinates $Wz=(\xi z,\eta z)$\\
+$\alpha,\beta,\gamma,\varphi$ & logs of the transverse eigenvalues of $D$ and $E$, see \eqref{eq:consts}\\
+$P_n$, $P_{r,n}$; $h_n$ & products of incidence matrices; supertile lengths $h_n=\one^tP_n$\\
+$x_n,y_n,\lambda_n$ & multipliers of $P_n$ on $\xi$, on $\eta$, and Perron eigenvalue\\
+$H=\one^\perp$, $\Gamma=W(H\cap\Z^3)$ & plane of zero coordinate sum and the lattice in coordinates\\
+$\mathcal R(i)$ & Rauzy subtile of the letter $i$ at level zero\\
+$T_j$, $C_j$ & run length and prefix copy in stage $j$ (Theorem~\ref{thm:A}: $T_j=60\cdot8^j$)\\
+$a_1,a_2$; $X_j,Y_j$ & stage drifts $a_1=\alpha-\tfrac53\gamma$, $a_2=\tfrac53\varphi-8\beta$; peak multipliers\\
+$f,g$; $p,q,r,s$ & the two fixed compositions $f=d^pe^q$, $g=d^re^s$ of Theorem~\ref{thm:B}\\
+$\Lambda_f,b$; $c,\Lambda_g$ & log-multipliers of $f$ on $(\xi,\eta)$: $(-\Lambda_f,b)$; of $g$: $(c,-\Lambda_g)$\\
+$k,\ell,L,Q,N_j$ & repetition parameters of Theorem~\ref{thm:B} (Section~\ref{sec:schedule})\\
+$G$, $Z$ & lifted and reduced torus coordinate of a point (Section~\ref{sec:torus})\\
+$\mu$, $\mu_z$ & invariant measure and its conditional measure over the torus point $z$\\
+$T_m\nu$, $\chi,\psi,\theta$ & Fourier multiplier operator and the cutoffs of Section~\ref{sec:smoothing}\\
+$I(f)$, $h(f)$ & Fisher information $\int|f'|^2/f$ and differential entropy\\
+\bottomrule
+\end{tabular}
+\caption{Notation. Symbols local to one proof are defined where they are used.}
+\label{tab:notation}
+\end{table}
+
+\section{A rectangle inside one subtile: proof of Theorem~\ref{thm:A}}\label{sec:rectangle}
+This section proves Theorem~\ref{thm:A}. The plan: (i) track the two multipliers along the schedule; (ii) show that a long run of one substitution samples a long interval in its expanding coordinate with bounded error in the other; (iii) combine the two runs of a stage and iterate over stages to fill a rectangle; (iv) show the resulting points belong to the subtile; (v) compare areas. Figure~\ref{fig:subtile} illustrates the outcome on a reduced schedule.
+
+\step{Multipliers along the schedule}
+Put $a_1=\alpha-\frac53\gamma$ and $a_2=\frac53\varphi-8\beta$. From \eqref{eq:consts}, $0.046<a_1<0.051$ and $0.296<a_2<0.306$. Let $x_j,y_j$ also denote the multipliers at the start of stage $j$ (so $x_0=y_0=1$; no confusion arises), and define
+\[
+ X_j=x_je^{-a_1T_j},\qquad Y_j=y_je^{\beta T_j}.
+\]
+$X_j$ is the $\xi$-multiplier at the end of the $e$ run and $Y_j$ the $\eta$-multiplier at the end of the $d$ run; these are the peaks of the two excursions in stage $j$. With $T=T_j$ and $T_{j+1}=8T$, the exact relations are
+\[
+ \frac{X_{j+1}}{X_j}=\exp(-8a_1T+s_j),\qquad
+ \frac{Y_{j+1}}{Y_j}=\exp(-a_2T+t_j),
+\]
+where $s_j,t_j$ are the log multipliers of the copy $C_j$; $s_0=t_0=0$ and $|s_j|,|t_j|\le4.417j\le T_j/100$ for $j\ge1$, because $T_j/100=0.6\cdot8^j\ge4.8j$. Hence each ratio lies between $\exp(-(8a_1+0.01)T)$ and $\exp(-0.28T)$ for $\xi$, and between $\exp(-(a_2+0.01)T)$ and $\exp(-0.28T)$ for $\eta$; the lower bounds are needed below. Both peak sequences are summable. During stage $j$, $x$ decreases along the $d$ run from $x_j$, then increases to $X_j$; $y$ increases to $Y_j$, then decreases; the copy changes both by at most $e^{T_j/100}$. Since $x_j\le X_{j-1}e^{T_{j-1}/100}$ and $y_j\le Y_{j-1}e^{-\varphi\cdot 5T_{j-1}/3+T_{j-1}/100}$ for $j\ge1$, both multipliers are $O(e^{-cT_j})$ throughout stage $j$ for some $c>0$, and the number of rules through stage $j$ is $O(T_j)$. So \eqref{eq:sum} holds, and Lemma~\ref{lem:hyp} gives every hypothesis in Table~\ref{tab:hyp}; recurrence holds because the first $\ell$ rules reappear in every copy $C_j$ with $j\ge\ell$.
+
+\step{A one-dimensional covering estimate}
+\begin{lemma}\label{lem:cover}
+Let $f\in\{d,e\}$ and $m\ge2$. Let $\varpi$ be the transverse eigenvector that $f$ expands, with eigenvalue $e^{\kappa}>1$, and $\varpi'$ the one it contracts. For every $h\in[0,e^{\kappa m}]$ there is a prefix $p$ immediately before an occurrence of $0$ in $f^m(0)$ with
+\[
+ |\varpi\ell(p)-h|\le676,\qquad |\varpi'\ell(p)|\le28 .
+\]
+\end{lemma}
+\begin{proof}
+Along the prefixes of $f^m(0)$ the value $\varpi\ell(\cdot)$ starts at $0$ and ends at $e^{\kappa m}\varpi\e_0=e^{\kappa m}$, because $\varpi$ is a left eigenvector with first coordinate one. Split $f^m(0)=f^2(f^{m-2}(0))$ into images $f^2(c)$; each contains a $0$ (two-step products are positive) and has length at most $13^2$. Consecutive occurrences of $0$, together with the two ends of the word as auxiliary positions, are therefore at most $2\cdot13^2$ letters apart, and since $\norm{\varpi}_\infty<2$ the recorded values change by less than $676$ between them. Take the first recorded position whose value is at least $h$. If it is a genuine occurrence, its value is within $676$ of $h$; if it is the final end, the last genuine occurrence before it is; if it is the initial end, then $h=0$ and the first genuine occurrence is within $676$. For the other coordinate decompose $p$ by \eqref{eq:address} inside $f^m(0)$: the contracting eigenvalue is below $0.04$ and each term is below $26$, so $|\varpi'\ell(p)|\le26\sum_{k\ge0}0.04^k<28$.
+\end{proof}
+
+\step{Independent choices in one stage}
+In stage $j$ treat the last $T/2$ rules of the $d$ run as one grouped substitution, and likewise the last $T/2$ rules of the $e$ run. At both ends of each group prescribe the letter $0$ and allow any occurrence of $0$ in the image of $0$ under the group. At every other level prescribe one fixed occurrence of $0$ in the image of $0$, possible because $D$ and $E$ have positive diagonals. The fixed levels contribute one absolutely convergent translation; the grouped choices of different groups can be made independently because their endpoint letters agree. Let $S_j\subset\R^2$ be the set of contributions to \eqref{eq:address} of the two grouped choices of stage $j$. The multipliers at the start of the two groups are
+\[
+ (x_je^{-\alpha T/2},\ Y_je^{-\beta T/2})\qquad\text{and}\qquad(X_je^{-\gamma T/2},\ Y_je^{-7\varphi T/6}),
+\]
+the second because the last $T/2$ of the $5T/3$ rules of the $e$ run start after $7T/6$ of them. Apply Lemma~\ref{lem:cover} to the $d$ group (expanding $\eta$) and to the $e$ group (expanding $\xi$). For every $(h,k)\in[0,X_j]\times[0,Y_j]$ this gives $(h',k')\in S_j$ with
+\[
+ \begin{aligned}
+ |h'-h|&\le X_j\big(676e^{-\gamma T/2}+28e^{-(\alpha/2-a_1)T}\big),\\
+ |k'-k|&\le Y_j\big(676e^{-\beta T/2}+28e^{-7\varphi T/6}\big),
+ \end{aligned}
+\]
+where each second term bounds the contribution of the other group to that coordinate. Divide by the \emph{lower} bounds for $X_{j+1}$ and $Y_{j+1}$ obtained above. For $j\ge1$ the exponents satisfy $\gamma/2-8a_1-0.01>0.53$, $\alpha/2-9a_1-0.01>0.53$, $\beta/2-a_2-0.01>0.125$ and $7\varphi/6-a_2-0.01>0.125$, so both relative errors are at most $704e^{-0.125T}<1/4$ since $T\ge480$. For $j=0$ there is no copy and $T=60$; each of the four exponents $\gamma/2-8a_1$, $\alpha/2-9a_1$, $\beta/2-a_2$, $7\varphi/6-a_2$, multiplied by $60$, exceeds $8$, and $704e^{-8}<1/4$. (These rational checks are in \texttt{code/theorem{\char95}a{\char95}constants.py}.) Hence
+\[
+ |h'-h|\le X_{j+1}/4,\qquad |k'-k|\le Y_{j+1}/4 .
+\]
+
+\step{Filling a rectangle}
+Let $c_j=(X_j/2,Y_j/2)$ and $K_j=[-X_j/4,X_j/4]\times[-Y_j/4,Y_j/4]$. If $q\in K_j$, then $q+c_j\in[0,X_j]\times[0,Y_j]$, so some $s\in S_j$ satisfies $q-(s-c_j)\in K_{j+1}$. Iterating from $j=0$, every $q\in K_0$ equals $\sum_{j<J}(s_j-c_j)+q_J$ with $q_J\in K_J\to\{0\}$. The centres $c_j$ are summable, so every point of $K_0$, translated by $\sum_jc_j$ and the fixed translation, is a limit of address sums \eqref{eq:address} of positions of type $0$ chosen as above. The rectangle has sides $X_0/2$ and $Y_0/2$.
+
+\step{From addresses to the subtile}
+A finite choice ending at a stage boundary $N$ gives a prefix $p_N$ with $p_N0$ a prefix of $\sigma_0\cdots\sigma_{N-1}(0)$. Fix a limit word $\omega=\omega^{(0)}$ with $\omega^{(n)}=\sigma_n(\omega^{(n+1)})$. Because every image under two consecutive rules contains $0$, the word $\omega^{(N)}$ has a prefix $q_N0$ with $|q_N|\le13^2$. Then $\sigma_0\cdots\sigma_{N-1}(q_N)\,p_N\,0$ is a prefix of $\omega$, and its projected count differs from that of $p_N$ by $\pi P_N\ell(q_N)$, which tends to zero. Hence every limit point of the address sums lies in $\mathcal R(0)$ (with the closure in its definition). The same prefixes are prefixes of $\sigma_0\cdots\sigma_{m-1}(b_m)$ for all large $m$, where $b_m$ is the first letter of $\omega^{(m)}$, so they also satisfy the ``infinitely many $m$'' requirement of \cite[Definition~12.1]{ABMST}. Since the coordinates $W$ are unchanged by projection along $u$, the rectangle lies in the level-zero subtile of $0$ in either source's sense.
+
+\step{Comparing areas}
+The rectangle has coordinate area $X_0Y_0/4=\exp(60(\beta-a_1))/4>e^{49}/4$. In the plane $H$ the lattice $H\cap\Z^3$ is generated by $\e_1-\e_0$ and $\e_2-\e_0$; in the coordinates $W$ its covolume is at most $32$ by the bounds on $\xi,\eta$ (numerically $3.8019\ldots$). For a measurable set $K$ of finite area and a lattice $\Gamma$ of covolume smaller than its area, the periodised indicator $\sum_{\lambda\in\Gamma}\one_K(\cdot+\lambda)$ has integral over a fundamental cell equal to the area of $K$, so it is at least $2$ on a set of positive measure, and countability gives a nonzero $\lambda$ with $|K\cap(K+\lambda)|>0$. Thus $\mathcal R(0)$ and $\mathcal R(0)+\lambda$ overlap in positive area, and $\mathcal C$ is not a tiling. For the boxes use the coordinates $(vz,\xi z,\eta z)$ on $\R^3$: the segment $\tilde\pi[0,\e_0]$ has first coordinate range $[0,1]$ because $v\e_0=1$ and $\xi u=\eta u=0$, so the box of type $0$ contains the set of points $(t+\tau(q),-q)$ with $t\in[0,1]$ and $q$ in the rectangle, where $\tau(q)$ is the first coordinate of the point of $H$ with transverse coordinates $q$; this is a sheared prism of volume $>e^{49}/4$ by Fubini's theorem, while $\Z^3$ has covolume $|\det(v,\xi,\eta)|\le 6\cdot3\cdot2^2=72$ (it equals $7$). The same argument gives two overlapping boxes, so the tiling condition fails at level zero. This proves Theorem~\ref{thm:A}. \hfill$\square$
+
+\begin{remark}\label{rem:A}
+(1) Every inequality above only improves as $T_0$ grows, so any multiple of $6$ that is at least $60$ may replace $60$, and $60$ is the least multiple of $6$ for which all of them hold. The proof does not determine the least admissible $T_0$; the binding constraint is the crude mesh constant $676$ at stage zero. (2) The conclusion is about tilings only. For this schedule, either some level-$n$ shift fails to have pure discrete spectrum, or the schedule is a counterexample to \cite[Conjecture~18.3]{ABMST}, which asks whether pure discrete spectrum at every level implies the tiling condition. We do not know which.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.95\linewidth]{fig-subtile.pdf}
+\caption{Illustration, not part of any proof. Sampled points of the subtile $\mathcal R(0)$ for a \emph{reduced} schedule with runs $6\cdot8^j$ and $10\cdot8^j$ (sorted images, three stages, $7921$ sampled points of type $0$ under the invariant measure on addresses, floating point). Left: the points spread over a region of area of order $10^4$ in the coordinates $(\xi z,\eta z)$; boxes of size $1\times4$ containing a sample already cover area $8348$. Right: a detail with one cell of the lattice $\Gamma$ (area $3.80$) drawn to scale. A tiling would require the three subtiles together to have area $3.80$. The proof of Theorem~\ref{thm:A} needs the larger runs $60\cdot 8^j$; this figure only shows the mechanism. Computed by \texttt{code/figures.py}.}
+\label{fig:subtile}
+\end{figure}
+
+\section{The torus factor and its eigenvalues}\label{sec:torus}
+This section, valid for every schedule over $d,e$ satisfying \eqref{eq:sum}, constructs the canonical torus factor, computes the full eigenvalue group, and describes the invariant measure in terms of addresses. These are the tools for Theorem~\ref{thm:B}.
+
+\step{The shift and its measure}
+The shift $X$ consists of the two-sided words whose finite factors lie in $L_{\boldsymbol\sigma}$, with the left shift $S$. Normalised columns of long products converge to $u$ uniformly over all products of $D$ and $E$, because each transverse-to-Perron ratio of either matrix is below a fixed number less than one; also $h_n/\lambda_n\to v/(vu)$. The shift is minimal, since each factor occurs in all sufficiently high supertiles, and uniquely ergodic \cite[Lemma~11.12]{ABMST}; let $\mu$ be its invariant measure. Letter frequencies equal $u$ and are irrational, so $X$ has no periodic points.
+
+\step{Unique decomposition}
+Every $x\in X$ has a centred decomposition into supertiles at every level (by compactness from long finite windows), and it is unique by the recognizability theorem of Berth\'e, Steiner, Thuswaldner and Yassawi \cite[Theorem~3.1]{BSTY}, which applies to aperiodic points of images under morphisms with incidence matrices of full rank, applied level by level. For sorted images the boundaries can also be read directly: they are exactly the descents from $2$ to $0$ or $1$. We also need a \emph{uniform} radius: there is $C_1$ such that the window $x_{[-C_1\lambda_n,C_1\lambda_n]}$ determines the level-$n$ address of the origin. Proof: the set of tails $(\sigma_n,\sigma_{n+1},\dots)$ and their words has compact closure, every limiting word has decompositions at each fixed depth and letter frequencies $u$, hence is aperiodic. If no uniform one-step radius $r_*$ existed, words agreeing on longer and longer windows with different central parent types or offsets would converge to a limiting word with two different decompositions, contradicting \cite[Theorem~3.1]{BSTY}. From a radius $r_n$ at level $n$ one obtains $r_{n+1}=r_n+(r_*+1)\max_ih_n(i)$, and these increments sum to $O(\lambda_n)$.
+
+\step{The torus factor}
+Applying $W$ to \eqref{eq:address} along the full address of $x$ gives an absolutely convergent series $G(x)\in\R^2$. It is continuous, and $G(Sx)-G(x)=W\e_{x_0}$: the finite sums satisfy this exactly except when the step crosses a level-$N$ boundary, where an error $-WP_N\e_{i_N}\to0$ appears. Let $\Gamma=W(H\cap\Z^3)$ and $Z=G\bmod\Gamma\in\R^2/\Gamma$. Since $W\e_i\equiv W\e_0\bmod\Gamma$, $Z$ intertwines $S$ with translation by $W\e_0$, which in $H$ is translation by $\e_0-u$. The characters of $\R^2/\Gamma$ are restrictions of integer rows, so the frequencies of $Z$ modulo one form $\mathcal E_0=\{zu\bmod1: z\in\Z^{1\times3}\}$, and rational independence of $u$ makes the image of $\mu$ the Haar measure.
+
+\begin{lemma}[Eigenvalues]\label{lem:eigen}
+The additive group of eigenfrequencies of $(X,S,\mu)$ is $\mathcal E_0$, and the closed span of the eigenfunctions is $L^2$ of the factor $Z$.
+\end{lemma}
+\begin{proof}
+The argument follows the classical eigenvalue criterion for systems built from towers \cite{CDHM,DFM}; see \cite{BCBY} for finitary $S$-adic systems. We give it in the form needed here. \emph{Return lattice.} For a word $w$ let $J\subseteq\Z^3$ be generated by the count vectors of the words between two positions carrying the same letter (including the first, excluding the second). We claim $J=\Z^3$ for every image of $0$ under three consecutive rules. In $\Z^3/J$ all prefixes before an occurrence of $i$ have one class $c_i$, and the class just after the letter is $c_i+[\e_i]$. For each class, the number of positions entering it and the number leaving it differ by at most one; each number is a subset sum of the three letter counts of the word. These counts depend only on how many of the three rules are $d$ (the matrices commute), and for each of the four cases the eight subset sums are pairwise at distance at least $61$:
+\begin{center}\small
+\begin{tabular}{ccc}
+\toprule
+Rules equal to $d$ & Letter counts of the image of $0$ & Least gap between subset sums\\
+\midrule
+0 & $(365,304,428)$ & 61\\
+1 & $(170,379,305)$ & 74\\
+2 & $(146,328,263)$ & 65\\
+3 & $(131,286,221)$ & 65\\
+\bottomrule
+\end{tabular}
+\end{center}
+So each class is entered and left through the same set of letters, which forces $c_i+[\e_i]=c_i$, i.e.\ $[\e_i]=0$, for all $i$.
+
+\emph{Eigenvalues are in $\mathcal E_0$.} Let $g\circ S=e^{2\pi i\theta}g$ with $|g|=1$, and approximate $g$ in $L^1$ by a function $f$ of finitely many coordinates. If $z$ is a return count between two occurrences of $i$ in $\sigma_n\sigma_{n+1}\sigma_{n+2}(0)$, then two level-$n$ supertiles of type $i$ occur at lag $h_nz$ inside every level-$(n+3)$ supertile of type $0$, and these occupy a proportion of space bounded below uniformly in $n$. Comparing $g$ and $g\circ S^{h_nz}$ on the matching windows gives $c_*|1-e^{2\pi i\theta h_nz}|\le2\norm{g-f}_1$; letting $f\to g$ and expressing each $\e_i$ as a bounded integer combination of return counts (finitely many three-rule images) gives $\dist(\theta h_n,\Z^{1\times3})\to0$. Write $\theta h_n=z_n+\epsilon_n$ with $z_n$ integral and $\epsilon_n\to0$. Since $h_{n+1}=h_nM_n$, the vector $\epsilon_nM_n-\epsilon_{n+1}$ is integral and tends to zero, so it vanishes for $n\ge N$. Then $\epsilon_n=(\theta\one^t-z_NP_N^{-1})P_n$; applying this to $u$ and dividing by $\lambda_n\to\infty$ gives $\theta=z_NP_N^{-1}u$, which lies in $\mathcal E_0$ because $P_N^{-1}$ is an integer matrix.
+
+The reverse inclusion holds through the factor $Z$. Each eigenspace is one-dimensional by ergodicity, so the characters of $Z$ span all eigenfunctions.
+\end{proof}
+
+\noindent Consequently, the spectrum of $(X,S,\mu)$ is purely discrete if and only if $Z$ is an isomorphism modulo null sets, that is, if and only if $\mu$-almost every conditional measure $\mu_z$ over the torus is a single point mass. Theorem~\ref{thm:B} shows the opposite.
+
+\step{The law of the address}
+Write $P_nu=\lambda_nu$. The level-$n$ supertiles of type $i$ have frequency $u_i/\lambda_n$ per letter, and each position in a supertile has the frequency of its start. Hence the $\mu$-probability that the address of the origin begins with a specified path through level $n$ ending in type $i_n$ is $u_{i_n}/\lambda_n$: it depends only on the final type. Two consequences follow by counting Cartesian products on finite cylinders and the monotone class theorem. (a) Conditional on the types at the ends of any family of disjoint blocks of levels and on all occurrence data outside these blocks, the choices inside the blocks are independent, and each is uniform over the paths joining its prescribed end types. (b) Fixing only the end types of a block leaves the internal types free.
+
+\section{A schedule that keeps both peaks small}\label{sec:schedule}
+This section defines the schedule of Theorem~\ref{thm:B} and checks its hypotheses. The idea is to replace $d$ and $e$ by two fixed long compositions, one of which expands $\eta$ very slowly while contracting $\xi$ very fast, and the other the reverse. Slow expansion gives the entropy argument of Section~\ref{sec:smoothing} many scales to work with; fast contraction makes the cross-coordinate errors negligible.
+
+\subsection{Fixed words and parameters}
+Let $f=d^pe^q$ and $g=d^re^s$, where
+\[
+\begin{array}{r@{\;=\;}l}
+p&2783233287360900895548463274489795,\\
+q&556446657472180179109692654897959,\\
+r&4423104001028986978482558313911964,\\
+s&7483560617125977963585867915851016.
+\end{array}
+\]
+On $(\xi,\eta)$ the log multipliers of $f$ are $(-\Lambda_f,b)$ and those of $g$ are $(c,-\Lambda_g)$, with $\Lambda_f=p\alpha-q\gamma$, $b=p\beta-q\varphi$, $c=s\gamma-r\alpha$, $\Lambda_g=s\varphi-r\beta$. The certificate \texttt{check.py} proves, by isolating the roots of $\Pi$ to within $10^{-500}$ and evaluating logarithms by a series with outward rounding and a certified remainder,
+\begin{equation}\label{eq:macro}
+ 10^{30}<\Lambda_f,\Lambda_g<10^{36},\qquad 1/20<b,c<1/10 .
+\end{equation}
+(Numerically $\Lambda_f\approx7.9\times10^{33}$, $\Lambda_g\approx2.9\times10^{34}$, $b\approx0.0616$, $c\approx0.0678$.) Such integers exist for a structural reason: $\varphi/\beta$ and $\alpha/\gamma$ are irrational, because a rational ratio would give a nonempty product of $D,E$ with an eigenvalue equal to one on $\eta$ (or $\xi$), hence by conjugation on $v$, which is impossible; so irrational rotation provides arbitrarily large $p,q$ with $p\beta-q\varphi$ in any prescribed interval. The stated integers are one certified choice.
+
+Set $k=10^{200}$ and
+\[
+ Q_0=\frac{\Lambda_f\Lambda_g}{bc},\quad
+ \ell=\Big\lfloor k\,\frac{\Lambda_f-10^{-3}/Q_0}{c}\Big\rfloor,\quad
+ L=\ell/k,\quad
+ Q=k^{-1}\Big\lfloor k\,\frac{\Lambda_gL-10^{-3}}{b}\Big\rfloor .
+\]
+The certificate computes $\ell$ and the numerator of $Q$ exactly (both floors are certified unambiguous) and proves $L>1$ and
+\begin{equation}\label{eq:slack}
+ 0.99<Q/Q_0<1.01,\qquad 0.0009<\varepsilon_xQ<0.0011,\qquad 0.0009<\varepsilon_y<0.0011,
+\end{equation}
+where $\varepsilon_x=\Lambda_f-cL$ and $\varepsilon_y=\Lambda_gL-bQ$. In particular $Q>100$; numerically $Q\approx5.5\times10^{70}$.
+
+\subsection{The directive sequence}
+Let $\mathcal D=f^k$ and $\mathcal E=g^\ell$. For $j=0,1,\ldots$ concatenate
+\begin{equation}\label{eq:directive}
+ \mathcal D^{N_j}\,\mathcal E^{N_j}\,C_j,\qquad N_j=\lfloor Q^j\rfloor,
+\end{equation}
+where $C_j$ repeats the first $\lfloor\sqrt j\rfloor$ symbols of the grouped sequence over $\{\mathcal D,\mathcal E\}$, and expand everything into $d$ and $e$ without changing any letter order. Every elementary initial block then recurs, including blocks ending inside a grouped word. The past is $\dots dede$. The program \texttt{directive.py} returns the $n$th elementary substitution without expanding the sequence, and is tested against literal expansion of two smaller schedules.
+
+Write $T_j=kN_j$; stage $j$ contains $T_j$ copies of $f$ followed by $LT_j=\ell N_j$ copies of $g$. Let $X_j$ be the $\xi$-multiplier at the end of the $g$ run and $Y_j$ the $\eta$-multiplier at the end of the $f$ run. Summing log multipliers,
+\begin{align}
+ -\log X_j&=\varepsilon_x\sum_{i\le j}T_i+O(1+j^{3/2})=\frac{\varepsilon_xQ}{Q-1}\,kQ^j+O(1+j^{3/2}),\label{eq:xpeak}\\
+ -\log Y_j&=\Lambda_gL\sum_{i<j}T_i-b\sum_{i\le j}T_i+O(1+j^{3/2})=\frac{\varepsilon_y}{Q-1}\,kQ^j+O(1+j^{3/2}),\label{eq:ypeak}
+\end{align}
+where the implied constants depend on the fixed words and are enormous: they absorb the copies and the floors in $N_j$ (each floor changes $T_j$ by at most $k$). In particular the peaks decrease only from some stage on; in the first stages they can be very large. Within a run each multiplier is monotone between neighbouring peaks, up to a fixed factor inside one composition and $\exp(O(\sqrt j))$ from copies. The peaks decay like $\exp(-\Omega(Q^{j-1}))$ while the number of elementary rules through stage $j$ is $O(Q^j)$, so \eqref{eq:sum} holds, and Lemma~\ref{lem:hyp} verifies every hypothesis in Table~\ref{tab:hyp}. This proves item~1 of Theorem~\ref{thm:B}; Lemma~\ref{lem:eigen} proves item~2.
+
+\section{Smoothing a random address}\label{sec:smoothing}
+This section proves the analytic core of Theorem~\ref{thm:B}: conditional on everything outside the last tenth of each run, the remaining random choices give the torus coordinate a probability density. The mechanism, a Fisher-information version of an idea of Kittle \cite{Kittle}, is that many well-separated atoms, spread over many logarithmic scales relative to their entropy, produce a measure that is smooth at most scales; independent blocks then multiply the smoothing.
+
+\subsection{Two one-dimensional estimates}
+Use $\widehat f(\zeta)=\int e^{-ix\zeta}f(x)\,dx$ and write $T_m\nu=\mathcal F^{-1}(m\widehat\nu)$ for the Fourier multiplier with symbol $m$. Let $\chi$ be smooth, equal to one on $[-1,1]$ and zero outside $[-2,2]$; put $\psi(\zeta)=\chi(\zeta/2)-\chi(\zeta)$. Let $\theta$ be smooth, equal to one for $1\le|\zeta|\le4$, supported in $1/2\le|\zeta|\le5$, with $0\le\theta\le1$ and $|\theta'|\le5$; thus $\psi\theta^n=\psi$ for every $n\ge1$. Let $\mathcal N_r$ be the centred Gaussian density with standard deviation $r$, and $I(f)=\int|f'|^2/f$.
+
+\begin{lemma}[Smoothing]\label{lem:smooth}
+Let $M(\zeta)=\theta(\zeta)e^{\zeta^2/2}/(i\zeta)$ and $K=\max(1,\norm{\mathcal F^{-1}M}_1)$; then $K<10^8$. For every probability measure $\nu$ on $\R$ and $r>0$,
+\[
+ \norm{T_{\theta(r\cdot)}\nu}_1\le Kr\sqrt{I(\nu*\mathcal N_r)} .
+\]
+If $\mu_m$ is uniform on $N_m\ge c_0e^{(\Lambda-\kappa)m}$ points of $[-R,R]$ at pairwise distance at least $c_1e^{-\Lambda m}$, with $\Lambda>\kappa>0$, then
+\[
+ \int_0^{\Lambda m}e^{-2s}I(\mu_m*\mathcal N_{e^{-s}})\,ds\le\kappa m+\tfrac12\log\big(2\pi e(1+R^2)\big)+\log\Big(\frac{2}{c_0\sqrt{2\pi}}\Big(1+\frac{\sqrt{\pi/2}}{c_1}\Big)\Big),
+\]
+and $I(\mu_m*\mathcal N_r)$ is nonincreasing in $r$.
+\end{lemma}
+The proof is in Appendix~\ref{app:smooth}.
+
+\subsection{The law of one block}
+Let $B$ denote either composition $f$ or $g$ (and its matrix). Write $\varpi$ for its expanding transverse row, with eigenvalue $e^{\kappa}$, and $\varpi'$ for its contracting row, with eigenvalue $e^{-\Lambda}$; so $(\Lambda,\kappa)$ is $(\Lambda_f,b)$ or $(\Lambda_g,c)$, and the Perron eigenvalue of $B$ is $e^{\Lambda-\kappa}$. Fix the types $i,j$ at the two ends of $m$ consecutive copies of $B$. A uniform internal address is a uniform occurrence of the child type $j$ in $B^m(i)$. Denote by $\mu_m^{ij}$ the law of $e^{-\kappa m}\varpi z$, where $z$ is the count of the prefix before that occurrence. Uniformly in $m,i,j$:
+\begin{enumerate}
+\item the number of choices is $(B^m)_{ji}\ge c_0e^{(\Lambda-\kappa)m}$, since $B$ is positive;
+\item the support is bounded: the factor $e^{\kappa}$ in the address sum is cancelled by the normalisation, leaving a convergent geometric bound; the same sum gives $|\varpi'z|\le C$;
+\item distinct choices have distinct counts $z$, and their difference $z_*$ satisfies $|vz_*|\le Ce^{(\Lambda-\kappa)m}$ and $|\varpi'z_*|\le2C$, so Lemma~\ref{lem:algebra} gives $|e^{-\kappa m}\varpi z_*|\ge c_1e^{-\Lambda m}$.
+\end{enumerate}
+So the nine laws $\mu_m^{ij}$ satisfy the hypotheses of Lemma~\ref{lem:smooth}. Here it matters that the internal types are left free: the count of choices is the full Perron growth.
+
+\subsection{Many disjoint blocks at one frequency}
+\begin{lemma}[Blocks]\label{lem:blocks}
+Let $P$ be the peak multiplier at the end of a main run of $M_0$ copies of $B$. Let $r_*=e^{-t}$ and $s_*=t+\log P$, and suppose $t/2\le s_*\le t$ and $s_*\le\kappa M_0/10$. For all sufficiently large $t$ one can choose at least $\log_4t-O(1)$ disjoint blocks inside the last tenth of the run, independently of all endpoint types, such that, given their endpoint types, the contribution $\nu$ of each chosen block to the expanding coordinate (in the scale of cut zero) satisfies $\norm{T_{\theta(r_*\cdot)}\nu}_1\le4^{-5}$.
+\end{lemma}
+\begin{proof}
+Let $m$ run through the powers of $4$ between a large fixed $m_0$ and $s_*/\Lambda$. For each such $m$ consider blocks of $m$ copies of $B$ ending $i$ copies before the peak, with
+\[
+ s_i=s_*-\kappa i\in[\Lambda m/4,\Lambda m/2].
+\]
+Such a block starts with multiplier $Pe^{-\kappa(i+m)}$, so its contribution law is the dilation by $Pe^{-\kappa i}$ of $\mu_m^{i_1i_2}$ for its end types $i_1,i_2$, and the relative smoothing radius is $r_*/(Pe^{-\kappa i})=e^{-s_i}$. Counted backwards from the peak the block occupies $[i,i+m)$, which lies in the last tenth of the run because $i+m\le s_*/\kappa\le M_0/10$. Blocks chosen for lengths $m$ and $4m$ are disjoint because the latest possible backward end for $4m$, namely $(s_*-\Lambda m)/\kappa+4m$, is below the earliest backward start $(s_*-\Lambda m/2)/\kappa$ for $m$, as $\Lambda>8\kappa$.
+
+For one endpoint law put $J(s)=e^{-2s}I(\mu_m^{i_1i_2}*\mathcal N_{e^{-s}})$. Since $I$ is nonincreasing in the radius, $\int_{s_i}^{s_i+\kappa}J\ge\kappa e^{-2\kappa}J(s_i)$. These intervals, for the admissible $i$, have disjoint interiors and lie in $[0,\Lambda m]$; there are at least $\Lambda m/(5\kappa)$ admissible $i$. Averaging over $i$ and summing over the nine endpoint laws, Lemma~\ref{lem:smooth} gives
+\[
+ \operatorname{mean}_i\sum_{i_1,i_2}J_{i_1i_2}(s_i)\le\frac{45e^{2\kappa}(\kappa m+O(1))}{\Lambda m}\le\frac{120\kappa}{\Lambda}
+\]
+after enlarging $m_0$ once. Choose an $i$ achieving the mean. After rescaling, Lemma~\ref{lem:smooth} gives $\norm{T_{\theta(r_*\cdot)}\nu}_1\le K\sqrt{120\kappa/\Lambda}<10^8\sqrt{1.2\cdot10^{-29}}<4^{-5}$ for each endpoint pair. There are $\log_4t-O(1)$ admissible powers of four.
+\end{proof}
+
+\subsection{The planar density}
+Let $\mathcal B$ consist of the final $\lfloor T_j/10\rfloor$ copies of $f$ and the final $\lfloor LT_j/10\rfloor$ copies of $g$ in each stage $j$; regard each of these final segments as one interval of levels. Call the address data outside the interiors of these intervals, including all their endpoint types, the \emph{exterior} $R$, with law $\rho$. For an exterior value $y$ let $\nu_y$ be the conditional law of the total contribution to $G$ of the interiors of $\mathcal B$; by the address law, $\nu_y$ depends only on the endpoint types recorded in $y$.
+
+\begin{lemma}[Conditional density]\label{lem:planar}
+There are $C,t_0$ such that for every exterior value $y$ and every $r=e^{-t}$ with $t\ge t_0$,
+\[
+ \norm{T_{L_{r/2}-L_r}\nu_y}_1\le C\,t^{-5},\qquad L_r(\zeta_1,\zeta_2)=\chi(r\zeta_1)\chi(r\zeta_2).
+\]
+Consequently each $\nu_y$ is absolutely continuous on $\R^2$, with density $\lim_nT_{L_{2^{-n}}}\nu_y$ (limit in $L^1$ and almost everywhere).
+\end{lemma}
+\begin{proof}
+For large $t$ choose $j$ with $0.004\,kQ^{j-1}\le t<0.004\,kQ^j$. For $P=X_j$ or $Y_j$, \eqref{eq:slack}--\eqref{eq:ypeak} give $0<-\log P<t/2$ once $j$ is large, and $t<0.005\,T_j$, so Lemma~\ref{lem:blocks} applies to the $f$ run (peak $Y_j$, expanding $\eta$) and to the $g$ run (peak $X_j$, expanding $\xi$) of stage $j$. In the final tenth of the $f$ run the total contribution to the other coordinate $\xi$ is at most $Ce^{-\Lambda_fT_j/2}$, by summing the contracting geometric series from a starting multiplier that is eventually at most one; in the $g$ run the contribution to $\eta$ is at most $Ce^{-\Lambda_gLT_j/2}$. These bounds hold for every subset of levels.
+
+Split $L_{r/2}-L_r=\psi(r\zeta_1)\chi(r\zeta_2/2)+\chi(r\zeta_1)\psi(r\zeta_2)$. For the first term condition further on the endpoint types of the blocks chosen in the $g$ run and on all remaining data; this is a refinement of the conditioning on $y$. The chosen blocks are then independent. Replace their $\eta$-contributions by zero; their $\xi$-contributions have a convolution law, and since $\psi=\psi\prod\theta$, Young's inequality and Lemma~\ref{lem:blocks} bound the $L^1$ norm of the output by $\norm{\mathcal F^{-1}\psi}_1\norm{\mathcal F^{-1}\chi}_1(4^{-5})^n=O(t^{-5})$, with $n\ge\log_4t-O(1)$ blocks. The true and the modified sums can be coupled so that they differ by at most $Ce^{-\Lambda_gLT_j/2}$ in $\eta$; the kernel of $\psi(r\zeta_1)\chi(r\zeta_2/2)$ has $\eta$-derivative of $L^1$ norm $O(r^{-1})$, so restoring the $\eta$-contributions costs $O(e^{t-\Lambda_gLT_j/2})$, exponentially small in $t$. The second term is treated in the same way with the $f$ run and the coordinates exchanged. All bounds are uniform in the conditioning, so they survive averaging back to $\nu_y$.
+
+At $r=2^{-n}$ the bound is summable in $n$, so $T_{L_{2^{-n}}}\nu_y$ converges in $L^1$ and almost everywhere; since $L_r\to1$ pointwise with $\norm{\mathcal F^{-1}L_r}_1$ bounded, the same functions converge weakly to $\nu_y$. Hence $\nu_y$ has an $L^1$ density.
+\end{proof}
+
+\section{What the torus forgets: proof of Theorem~\ref{thm:B}}\label{sec:fibres}
+This section turns the conditional density into statements about the fibres of $Z$ and the spectrum, and quantifies them.
+
+\step{Nonatomic fibres}
+$G$ is the sum of a measurable function of the exterior $R$ and the contribution of the interiors of $\mathcal B$. By Lemma~\ref{lem:planar}, conditional on $R=y$ the law of $Z$ has a density $f_y$ with respect to normalised Haar measure, obtained by translating and periodising the density of $\nu_y$. The functions $(y,z)\mapsto T_{L_{2^{-n}}}\nu_y$ (translated and periodised) are jointly measurable because $y\mapsto\nu_y$ is a probability kernel, and $f_y$ is their almost-everywhere limit, so $f$ may be chosen jointly measurable. Hence
+\begin{equation}\label{eq:posterior}
+ \mathcal L(R,Z)=f_y(z)\,\rho(dy)\,dz,\qquad\mathcal L(R\mid Z=z)=f_y(z)\,\rho(dy)\quad\text{for a.e. }z,
+\end{equation}
+using that the $Z$-marginal is Haar. The prior $\rho$ has no atoms: the first copy of $g$ in each stage contains an elementary $e$ step outside $\mathcal B$, and after its end types are fixed its occurrence rank has at least four values; these ranks at different stages are conditionally independent. By \eqref{eq:posterior} the conditional law of $R$ given $Z=z$ is absolutely continuous with respect to $\rho$, hence nonatomic. Since $R$ is a measurable function of the point of $X$, an atom of $\mu_z$ would give an atom of this conditional law. So $\mu_z$ is nonatomic for almost every $z$, and by Lemma~\ref{lem:eigen} the spectrum is not purely discrete.
+
+\step{The cylinder bound}
+Let $R_n$ be the exterior data up to elementary cut $n$, including only endpoint types already reached. Each atom $U$ of $R_n$, for $n$ in stage $j$, has
+\begin{equation}\label{eq:prior}
+ \rho(U)\le C^{O(j+1)}\lambda_n^{-9/10}=\lambda_n^{-9/10+o(1)} .
+\end{equation}
+Indeed each full path to $n$ has probability at most $1/\lambda_n$, and an omitted interval (or its part before $n$) admits at most nine times its Perron multiplier in paths, even with both end types free, because the entries of a symmetric positive matrix sum to at most three times its largest eigenvalue. There are $O(j+1)$ omitted intervals. Within each run the omitted levels are the last tenth of copies of one fixed word, so the omitted log-Perron weight through any cut is at most one tenth of the total; copies are retained. Finally $j=o(n)$ and $\log\lambda_n\asymp n$.
+
+For almost every $z$, the ratios $\mu_z(R_n=R_n(x))/\rho(R_n=R_n(x))$ converge to a finite limit for $\mu_z$-almost every $x$: they are the cylinder averages of the integrable density in \eqref{eq:posterior}, so the martingale convergence theorem applies under $\rho$ and then under the absolutely continuous posterior. The full $n$-address atom of $x$ is contained in its $R_n$-atom, so its conditional mass obeys the same bound up to a factor depending on the point. By the uniform coding radius of Section~\ref{sec:torus}, the window $x_{[-C_1\lambda_n,C_1\lambda_n]}$ determines the $n$-address; choosing the largest $n$ with $C_1\lambda_n\le m$ (consecutive ratios $\lambda_{n+1}/\lambda_n$ are bounded) gives item~3 of Theorem~\ref{thm:B}.
+
+\step{Tilings}
+By \cite[Theorem~12.9]{ABMST} a tiling of $\one^\perp$ at level zero would make the shift measurably conjugate to a torus rotation, hence purely discrete; by \cite[Proposition~12.10]{ABMST} the plane and box tilings are equivalent, under primitivity, unimodularity and a generalised right eigenvector, all verified. The shift of \cite{BST} consists of one-sided words; its natural extension is our two-sided shift, and pure discrete spectrum of the one-sided system would pass to the extension, because pullbacks of eigenfunctions and their inverse translates span the functions of finitely many coordinates. This proves item~4 and Theorem~\ref{thm:B}. \hfill$\square$
+
+\step{A monotone agreement statistic}
+Take two points that are conditionally independent given the same torus phase. They agree on $[-m,m]$ with probability
+\[
+ \mathsf C_m=\int\sum_{|w|=2m+1}\mu_z([w]_{-m})^2\,dz,
+\]
+which decreases to the probability that the two points coincide; a torus isomorphism would give $\mathsf C_m=1$. For the schedule of Theorem~\ref{thm:B}, $\mathsf C_m=O((\log m)^{-4})$. Indeed, for an atom $U$ of $R_n$ let $f_U$ be the density of $Z$ given $U$; summing the dyadic bounds of Lemma~\ref{lem:planar} from level $k$ on and periodising gives $a_U$ with $\norm{f_U-a_U}_1\le Ck^{-4}$ and $\norm{a_U}_\infty\le C2^{2k}$. With $q_U=\rho(U)f_U$, the conditional probability of $U$ given the phase, $\int\sum_Uq_U^2\,dz\le Ck^{-4}+C2^{2k}\max_U\rho(U)$. Take $k=\lfloor\log_2\lambda_n/4\rfloor$ and use \eqref{eq:prior}; agreement on the window of radius $m$ implies agreement of $R_n$ for the cut chosen as above.
+
+\section{Sorted images: proof of Theorem~\ref{thm:C}}\label{sec:sorted}
+This section assumes every image lists its letters in increasing order: $d(0)=001112$, $d(1)=000\,1^6\,2^4$, $d(2)=0\,1^4\,2^5$, $e(0)=0^5\,2^4$, $e(1)=1^9\,2^4$, $e(2)=0^4\,1^4\,2^5$. It proves linear recurrence (every word of length $m$ in the language recurs with gaps $O(m)$), factor balance (every word $w$ occurs $aM+O_w(1)$ times in every factor of length $M$, for some frequency $a$) and the absence of absolutely continuous spectrum (no nonzero $L^2$ function has a spectral measure absolutely continuous with respect to Lebesgue measure on the circle).
+
+\step{Linear recurrence}
+Every image ends with $2$. At any cut a legal two-letter word either occurs inside an image or is $2$ followed by the first letter of an image. Every product of two of the matrices has all entries at least two, so in every image under three consecutive rules every parent type occurs at a non-initial position before the outermost rule is applied; hence all legal two-letter words occur there. For a word of length $m$ choose the least $n$ such that every level-$n$ supertile has length at least $m$; by comparability of supertile lengths and the bound $13$, the longest has length at most a fixed multiple of $m$. The word lies inside two adjacent level-$n$ supertiles, so it occurs in every level-$(n+3)$ supertile, which bounds its return times by a fixed multiple of $m$.
+
+\step{Factor balance}
+Fix a word $w$. All sufficiently high level-$n$ supertiles share a suffix of length at least $|w|$, since all images end with $2$, so the number of occurrences of $w$ ending inside a supertile depends only on its type; let $c$ be the row of these numbers and $a=cu/(h_nu)$. The row $c-ah_n$ annihilates $u$, so it is a combination of $\xi$ and $\eta$, and bounded discrepancy at cut $n$ (Lemma~\ref{lem:hyp}) bounds its sum over every string of complete supertiles. The two incomplete supertiles cost a bounded amount, so the number of occurrences of $w$ in any factor of length $M$ is $aM+O_w(1)$.
+
+\step{No absolutely continuous spectrum}
+This holds for every sorted schedule over $d,e$ with infinitely many $e$ rules. At a cut $n$ with $\sigma_n=e$ put $H_n=h_n(1)$. The run $1^9$ in $e(1)$ contains six starts of four consecutive $1$'s and the run $1^4$ in $e(2)$ contains one. Mark the first level-$n$ supertile of every such quadruple. The marked fraction of positions is $h_n(1)(6u_1+u_2)/\lambda_{n+1}$, which tends to
+\[
+ \kappa_*=\frac{v_1(6v_1+v_2)}{\lambda_E\,vv^t}=0.3026\ldots>\frac14,
+\]
+using $h_n/\lambda_n\to v/(vu)$ and $\lambda_{n+1}=\lambda_E\lambda_n$; the inequality follows from $2.24<v_1<2.25$, $1.79<v_2<1.81$ and $\lambda_E\le13$. For a function $f$ of finitely many coordinates, after trimming its radius from both ends of every marked supertile, the four values $f,f\circ S^{H_n},f\circ S^{2H_n},f\circ S^{3H_n}$ coincide there. Averaging $|f|^2$ over the long marked supertiles gives
+\[
+ \liminf_{n:\,\sigma_n=e}\Big\|\tfrac14\sum_{i=0}^3f\circ S^{iH_n}\Big\|_2^2\ge\kappa_*\norm f_2^2,
+\]
+and density together with the contraction of these averages extends it to all of $L^2$. If $f$ has absolutely continuous spectral measure, the left side equals $\frac14\norm f_2^2$ by the Riemann--Lebesgue lemma, so $f=0$. Together with Theorem~\ref{thm:B}, the continuous part of the spectrum is nonzero and singular. \hfill$\square$
+
+\section{Scope: the equal runs, uniformity and open questions}\label{sec:scope}
+This section explains what the two constructions do not cover. It treats the equal-run schedule that first suggested the matrices, shows why neither method applies to it, records that uniform versions of the hypotheses necessarily fail in our examples, and lists open problems.
+
+\subsection{The equal runs}
+Consider the elementary schedule with stages $d^{T_j}e^{T_j}$, $T_j=j+J$ for a fixed $J\ge0$, each followed by a copy of the first $\lfloor\sqrt j\rfloor$ rules. The copied rules through stage $j$ number $O(j^{3/2})$ against $j^2+O(j)$ main rules, so the proportions of $d$ and $e$ tend to $1/2$ and the second singular exponent at cut zero is $\max_{i=1,2}3\log|r_i-1|=3\log(1-r_1)<0$. Lemma~\ref{lem:hyp} applies, all hypotheses hold, and Lemma~\ref{lem:eigen} computes the eigenvalues.
+
+\begin{proof}[Proof of Proposition~\ref{prop:D}]
+For a cut $n$ in stage $j$ let $G_n$ be the transverse displacement built from the tail of the address at $n$, rescaled to the scale of cut $n$. Its norm is $\exp(O(j))$: in stage $k$ each transverse log multiplier of a complete stage is at most $-ck+O(\sqrt k)$ for some $c>0$, a partial stage costs at most $C(k+1)$, so a prefix from cut $n$ ending in stage $k>j$ has log multiplier at most $C(j+k+2)-c'\sum_{j<i<k}i$, and summing the $O(k+1)$ terms of each stage gives the claim. Choose the first $n$ with $\lambda_n\ge m$; then $\lambda_n\asymp m$, $n\asymp\log m$ and $j=O(\sqrt{\log m})$. At a fixed torus phase there are boundedly many lifts of $G$, since its range is bounded. For one lift and the prefix count $b_*$ of a position inside the level-$n$ supertile containing the origin put $z_*=P_n^{-1}b_*\in\Z^3$. With $D_n=\operatorname{diag}(x_n,y_n)$, splitting the address gives
+\[
+ Wz_*=D_n^{-1}G-G_n,\qquad 0\le vz_*=vb_*/\lambda_n\le\max_iv_i .
+\]
+So $z_*$ lies in a slab of bounded thickness and transverse size $\exp(O(j))$ of the full-rank lattice $\{(vz,Wz)\}$, which contains $\exp(O(j))$ points. Each point and the parent type determine the position, and boundedly many neighbouring level-$n$ supertiles fill the window, so at most $\exp(O(\sqrt{\log m}))$ centred words of length $2m+1$ occur over one phase. By Cauchy--Schwarz $\mathsf C_m\ge\exp(-O(\sqrt{\log m}))$. At $m=2^k$ the conditional mass of words of probability below $m^{-\epsilon}$ is at most $\exp(O(\sqrt k))2^{-k\epsilon}$ for almost every phase; Borel--Cantelli over $k$, monotonicity between dyadic scales and a sequence $\epsilon\downarrow0$ show that $-\log\mu_{Z(x)}([x_{-m}\cdots x_m])/\log m\to0$ almost surely.
+\end{proof}
+
+\step{How much of a word the phase reveals}
+Let $V_m=x_{-m}\cdots x_m$, let $H(\cdot)$ denote Shannon entropy and $I(V_m;Z)=H(V_m)-H(V_m\mid Z)$. For both schedules $H(V_m)=\log m+O(1)$: at the first level whose shortest supertile has length at least $m$, the central supertile, its neighbours and the offset leave $O(m)$ possibilities; conversely, at the largest $n$ with $C_1\lambda_n\le m$, the window fixes an $n$-address, which has probability $O(1/m)$. For the equal runs, Proposition~\ref{prop:D} bounds $H(V_m\mid Z)$ by $O(\sqrt{\log m})$; for the schedule of Theorem~\ref{thm:B}, Fatou's lemma applied to $-\log\mu_{Z(x)}([V_m])/\log m$ and item~3 give $\liminf H(V_m\mid Z)/\log m\ge9/10$. Hence
+\[
+ \frac{I(V_m;Z)}{H(V_m)}\to1\ \text{(equal runs)},\qquad\limsup_{m\to\infty}\frac{I(V_m;Z)}{H(V_m)}\le\frac1{10}\ \text{(Theorem~\ref{thm:B})}.
+\]
+Both are compatible with zero entropy per letter. A share tending to one does not imply that the torus determines the word, so the spectral type of the equal runs is open.
+
+\step{Why neither method reaches the equal runs}
+The smoothing method needs the conditional cylinder exponent to be positive, and Proposition~\ref{prop:D} shows it is zero. The rectangle method, with one full expanding run per coordinate and run lengths growing by a factor $q$ per stage, needs $(\alpha-\gamma)q<\gamma$ for the $\xi$ mesh and $\varphi-\beta q<\beta$ for the $\eta$ mesh, that is $q<\gamma/(\alpha-\gamma)\approx1.4452$ and $q>\varphi/\beta-1\approx4.0018$; these are incompatible, and for linearly growing runs $q\to1$. Failure of these sufficient conditions decides nothing.
+
+\subsection{Uniformity fails, as it must}\label{sec:limits}
+In both constructions the balance constants at late cuts are unbounded, and so are the constants in the contraction bounds from late starting cuts. For Theorem~\ref{thm:A}, at the start of a $d$ run of length $T_j$ the supertile $d^{T_j}(0)$ (in the tail directive) has $\eta$-coordinate $e^{\beta T_j}$, so no common balance constant serves these cuts. For Theorem~\ref{thm:B}, with $m$ copies of $f$ remaining in a run, the largest log excursion in a future product is at least $\max(bm,\,cLT_j-\Lambda_fm)$, up to bounded corrections, and the minimum of this over $m\ge0$ is a positive multiple of the run length; the $g$ runs are similar. Averaging over equal-length factors shows that a common balance constant would bound these excursions. This is consistent with \cite{EP}, where balance with one constant along returns (Property PRICE of \cite{BST}), and uniform contraction for finite families, both imply a torus translation. The counterexamples therefore separate the conjectures as stated from their uniform forms.
+
+\subsection{Open questions}
+\begin{enumerate}
+\item The spectral type of the equal runs $d^{T_j}e^{T_j}$, and more generally of schedules whose transverse multipliers make excursions of bounded logarithmic size relative to the stage length.
+\item The spectral type of the schedule of Theorem~\ref{thm:A} at each level, and hence the dichotomy of Remark~\ref{rem:A} concerning \cite[Conjecture~18.3]{ABMST}.
+\item A spectral counterexample with small explicit parameters. The schedule of Theorem~\ref{thm:B} uses compositions of about $10^{34}$ rules because the smoothing estimate needs the ratio of entropy rate to available scale to be tiny; a sharper estimate could shrink this.
+\item The least runs for which a rectangle argument works, or a direct certified computation of overlapping subtiles at small scale.
+\item Which other finite families admit such schedules. Ours uses two commuting matrices from one totally real cubic field, each expanding a different transverse direction; we have not examined larger alphabets or determinants other than $\pm1$.
+\end{enumerate}
+\appendix
+\section{Proof of Lemma~\ref{lem:smooth}}\label{app:smooth}
+\noindent\emph{The multiplier bound.} For $f=\nu*\mathcal N_r$ we have $\widehat f=\widehat\nu e^{-r^2\zeta^2/2}$, so $\theta(r\zeta)\widehat\nu(\zeta)=M(r\zeta)\cdot r\,\widehat{f'}(\zeta)$; that is, $T_{\theta(r\cdot)}\nu=T_{M(r\cdot)}(rf')$. Dilation preserves the $L^1$ norm of the kernel, so $\norm{T_{\theta(r\cdot)}\nu}_1\le Kr\norm{f'}_1$, and $\norm{f'}_1\le\sqrt{I(f)}$ by Cauchy--Schwarz. For $K$: on the support of $\theta$, $|M|\le2e^{25/2}$ and $|M'|\le15e^{25/2}$; Plancherel and Cauchy--Schwarz with the weight $1+x^2$ give $\norm{\mathcal F^{-1}M}_1\le\big((\norm M_2^2+\norm{M'}_2^2)/2\big)^{1/2}<10^8$.
+
+\noindent\emph{Monotonicity.} $I(f*g)\le I(f)$ for every probability density $g$, because $|(f'*g)(x)|^2\le(f*g)(x)\,((|f'|^2/f)*g)(x)$ by Cauchy--Schwarz; Gaussian variances add.
+
+\noindent\emph{The entropy integral.} Let $f_s=\mu_m*\mathcal N_{e^{-s}}$ and $h(f)=-\int f\log f$. Then $\partial_sf_s=-e^{-2s}f_s''$ and, integrating by parts (justified by Gaussian tails of a finite mixture on compact $s$-intervals), $\frac{d}{ds}h(f_s)=-e^{-2s}I(f_s)$ (de Bruijn's identity). So the integral equals $h(f_0)-h(f_{\Lambda m})$. The Gaussian maximises entropy for given variance, and $f_0$ has variance at most $1+R^2$, so $h(f_0)\le\frac12\log(2\pi e(1+R^2))$. At $s=\Lambda m$ the atoms are at least $c_1$ standard deviations apart; counting the atoms on each side of any point,
+\[
+ \norm{f_{\Lambda m}}_\infty\le\frac{2e^{\Lambda m}}{N_m\sqrt{2\pi}}\sum_{k\ge0}e^{-c_1^2k^2/2}\le\frac{2e^{\kappa m}}{c_0\sqrt{2\pi}}\Big(1+\frac{\sqrt{\pi/2}}{c_1}\Big),
+\]
+and $h(f_{\Lambda m})\ge-\log\norm{f_{\Lambda m}}_\infty$. Subtracting gives the bound. \hfill$\square$
+
+\section{What the programs check}\label{app:code}
+The folder \texttt{code/} contains four programs; \texttt{run{\char95}all.py} runs the first three with the Python standard library and compares their output with the recorded output.
+\begin{itemize}
+\item \texttt{check.py} works in exact rational interval arithmetic with denominator $10^{500}$. It verifies the matrix identities and determinants, the positivity of all two-rule products, the image-length bound, the subset-sum table of Lemma~\ref{lem:eigen}, the root enclosures of $\Pi$ with Vieta checks, the logarithm series with its remainder, the bounds \eqref{eq:consts} and \eqref{eq:macro}, the margins of the rectangle argument for the larger runs $600\cdot8^j$, and the parameters $\ell$, $Q$ and \eqref{eq:slack} of Theorem~\ref{thm:B}, including that both floors are unambiguous.
+\item \texttt{theorem{\char95}a{\char95}constants.py} derives from \eqref{eq:consts}, with fractions, the mesh, ratio and area margins of Section~\ref{sec:rectangle} for $T_0=60$, at stage zero and for $j\ge1$, and the copy bound for $1\le j<60$ (for larger $j$ it follows from $8^{j-1}\ge j$). It does not certify the covolumes, which enter only through the crude bounds $32$ and $72$.
+\item \texttt{directive.py} returns any elementary rule of the schedule \eqref{eq:directive} by integer arithmetic, and checks its indexing against literal expansion of two smaller schedules and at selected actual boundaries.
+\item \texttt{figures.py} (needs \texttt{numpy} and \texttt{matplotlib}) draws Figures~\ref{fig:walk} and~\ref{fig:subtile} in floating point.
+\end{itemize}
+In the programs the names \texttt{A0}, \texttt{B0}, \texttt{C0}, \texttt{F0}, \texttt{a}, \texttt{g} stand for $\alpha,\beta,\gamma,\varphi,a_1,a_2$. The programs check finite statements only. The analytic arguments (covering, smoothing, disintegration, eigenvalues) are proved in the text and are not machine-checked. No simulation enters a proof.
+
+\section*{Provenance, AI assistance and status}
+The two matrices and the question whether runs of them can defeat the tiling arose in earlier exploratory numerical work on the open problem left by \cite{EP}; that numerical evidence is not used here. The constructions, proofs and programs were developed with substantial assistance from AI systems and checked internally, including line-by-line audits by a second AI system and an independent recomputation of all constants. The paper has not been peer reviewed and its proofs are not formalised. Text and figures are released under CC0-1.0 and the code under the MIT licence.
+
+\begin{thebibliography}{BCBY}\small
+\bibitem[ABMST]{ABMST} P.~Arnoux, V.~Berth\'e, M.~Minervino, W.~Steiner and J.~M.~Thuswaldner. Nonstationary Markov partitions and multidimensional continued fraction algorithms. Preprint, arXiv:2508.16441v2 (first version 2025). \url{https://arxiv.org/abs/2508.16441v2}
+\bibitem[BCBY]{BCBY} V.~Berth\'e, P.~Cecchi Bernales and R.~Yassawi. Coboundaries and eigenvalues of finitary $S$-adic systems. Preprint, arXiv:2202.07270v3. \url{https://arxiv.org/abs/2202.07270}
+\bibitem[BMST]{BMST} V.~Berth\'e, M.~Minervino, W.~Steiner and J.~Thuswaldner. The $S$-adic Pisot conjecture on two letters. Preprint, arXiv:1501.07085. \url{https://arxiv.org/abs/1501.07085}
+\bibitem[BST]{BST} V.~Berth\'e, W.~Steiner and J.~M.~Thuswaldner. Geometry, dynamics, and arithmetic of $S$-adic shifts. \emph{Annales de l'Institut Fourier} 69(3) (2019), 1347--1409. \url{https://doi.org/10.5802/aif.3273}. Numbering as in arXiv:1410.0331v5.
+\bibitem[BSTY]{BSTY} V.~Berth\'e, W.~Steiner, J.~M.~Thuswaldner and R.~Yassawi. Recognizability for sequences of morphisms. \emph{Ergodic Theory and Dynamical Systems} 39(11) (2019), 2896--2931. \url{https://doi.org/10.1017/etds.2017.144}. Numbering as in arXiv:1705.00167v2.
+\bibitem[CDHM]{CDHM} M.~I.~Cortez, F.~Durand, B.~Host and A.~Maass. Continuous and measurable eigenfunctions of linearly recurrent dynamical Cantor systems. \emph{Journal of the London Mathematical Society} 67(3) (2003), 790--804. arXiv:0801.4616.
+\bibitem[CFM]{CFM} J.~Cassaigne, S.~Ferenczi and A.~Messaoudi. Weak mixing and eigenvalues for Arnoux--Rauzy sequences. \emph{Annales de l'Institut Fourier} 58(6) (2008), 1983--2005. \url{https://doi.org/10.5802/aif.2403}
+\bibitem[DFM]{DFM} F.~Durand, A.~Frank and A.~Maass. Eigenvalues of minimal Cantor systems. \emph{Journal of the European Mathematical Society} 21(3) (2019), 727--775. \url{https://doi.org/10.4171/JEMS/849}
+\bibitem[EP]{EP} Anonymous. When letter counts decide the spectrum: counterexamples and theorems for the $S$-adic Pisot conjecture. Evidence Press, 2026. \url{https://doi.org/10.5281/zenodo.25058668}
+\bibitem[EPS]{EPS} B.~Espinoza, P.~Popoli and M.~Stipulanti. Factor-balancedness, linear recurrence, and factor complexity. Preprint, arXiv:2602.03746 (2026). \url{https://arxiv.org/abs/2602.03746}
+\bibitem[Kit]{Kittle} S.~Kittle. Absolute continuity of self similar measures. Preprint, arXiv:2103.12684v3. \url{https://arxiv.org/abs/2103.12684}
+\end{thebibliography}
+\end{document}

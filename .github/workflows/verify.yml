@@ -1,0 +1,38 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Digests
+        run: sha256sum -c SHA256SUMS
+      - name: Every finite check (standard library; the figures are redrawn locally, see REPLAY_RECEIPT.md)
+        working-directory: code
+        run: python -B run_all.py
+      - name: Every finite check under -O
+        working-directory: code
+        env:
+          PYTHONOPTIMIZE: "1"
+        run: python -B -O run_all.py
+      - name: Recorded outputs reproduced byte for byte
+        run: git diff --exit-code -- code/outputs/check-replay.txt code/outputs/theorem-a-constants.txt code/outputs/directive.txt
+      - name: Negative control (lowering the run constant T0 of Theorem A must fail)
+        run: |
+          mkdir -p /tmp/neg && cp -R code /tmp/neg/code
+          sed -i 's/^T0 = 60$/T0 = 54/' /tmp/neg/code/theorem_a_constants.py
+          grep -q '^T0 = 54$' /tmp/neg/code/theorem_a_constants.py
+          if (cd /tmp/neg/code && PYTHONOPTIMIZE=1 python -B -O run_all.py > /tmp/neg.txt 2>&1); then echo "control did not fire"; exit 1; fi
+          echo "negative control fired"

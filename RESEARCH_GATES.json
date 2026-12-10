@@ -1,0 +1,219 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 10 December 2026 for 0.1.0-candidate from the dated arXiv, Semantic Scholar and web checks of 10 December 2026 (one repeated at release), the bibliography in manuscript.tex, REVIEW.md and the paper. It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Two fixed substitutions on three letters with runs 60*8^j and 100*8^j satisfy every hypothesis of BST Conjecture 3.5 and ABMST Conjecture 18.1, yet one subtile contains a rectangle larger than 10^19 lattice cells, so neither tiling holds",
+   "unit": "proof",
+   "paperLocation": "Theorem A, Section 3",
+   "searches": [
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, sorted by date)",
+     "query": "\"S-adic\" AND \"Pisot\"; \"S-adic\" AND (spectrum OR Rauzy)"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "Semantic Scholar citation list",
+     "query": "papers citing Berthé, Steiner and Thuswaldner, arXiv 1410.0331"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "web search",
+     "query": "finite-family counterexample S-adic Pisot conjecture; Rauzy fractal non-tiling S-adic; local Pisot spectral results"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, newest 25), release-time check",
+     "query": "abs:\"S-adic\" AND (abs:Pisot OR abs:Rauzy OR abs:spectrum)"
+    }
+   ],
+   "closestPriorWork": "Earlier Evidence Press release (DOI 10.5281/zenodo.25058668): counterexamples with infinitely many substitutions on two letters; Cassaigne, Ferenczi and Messaoudi 2008 (Arnoux-Rauzy examples, languages not balanced)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no finite-family counterexample to either conjecture was found in the sources checked; search of limited scope, not proof of novelty; no priority claim"
+  },
+  {
+   "claim": "A schedule over the same two substitutions satisfying every hypothesis with exactly computed eigenvalues and nonatomic fibre measures, hence spectrum not purely discrete, for every letter order; for sorted images linearly recurrent and factor balanced with a singular continuous component",
+   "unit": "proof",
+   "paperLocation": "Theorems B and C, Sections 4-8",
+   "searches": [
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, sorted by date)",
+     "query": "\"S-adic\" AND \"Pisot\"; \"S-adic\" AND (spectrum OR Rauzy)"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "Semantic Scholar citation list",
+     "query": "papers citing Berthé, Steiner and Thuswaldner, arXiv 1410.0331"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "web search",
+     "query": "finite-family counterexample S-adic Pisot conjecture; Rauzy fractal non-tiling S-adic; local Pisot spectral results"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, newest 25), release-time check",
+     "query": "abs:\"S-adic\" AND (abs:Pisot OR abs:Rauzy OR abs:spectrum)"
+    }
+   ],
+   "closestPriorWork": "Cortez-Durand-Host-Maass 2003, Durand-Frank-Maass 2019 and Berthé-Cecchi Bernales-Yassawi (eigenvalue criteria); Kittle (entropy and separation smoothing); Espinoza-Popoli-Stipulanti 2026 (factor balance and complexity)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the eigenvalue criteria, recognizability and the smoothing idea are credited; the counterexample was not found in the sources checked; no priority claim"
+  },
+  {
+   "claim": "Method: schedules of two commuting unimodular matrices that expand complementary transverse directions, so that the transverse log-multipliers make recurring excursions while the local Pisot condition holds; an elementary rectangle-covering argument for tiling failure and a Fisher-information smoothing estimate for nonatomic fibres",
+   "unit": "method",
+   "paperLocation": "Sections 2.3, 3 and 6",
+   "searches": [
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, sorted by date)",
+     "query": "\"S-adic\" AND \"Pisot\"; \"S-adic\" AND (spectrum OR Rauzy)"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "Semantic Scholar citation list",
+     "query": "papers citing Berthé, Steiner and Thuswaldner, arXiv 1410.0331"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "web search",
+     "query": "finite-family counterexample S-adic Pisot conjecture; Rauzy fractal non-tiling S-adic; local Pisot spectral results"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, newest 25), release-time check",
+     "query": "abs:\"S-adic\" AND (abs:Pisot OR abs:Rauzy OR abs:spectrum)"
+    }
+   ],
+   "closestPriorWork": "Kittle (entropy-and-separation smoothing for self-similar measures); earlier Evidence Press release (counterexamples with infinitely many rules on two letters)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "the smoothing idea is credited to Kittle; the combination for finite families was not found in the sources checked; no priority claim"
+  },
+  {
+   "claim": "Equal-run schedule: the torus explains asymptotically all logarithmic information in long words",
+   "unit": "statement",
+   "paperLocation": "Proposition D, Section 9.1",
+   "searches": [
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, sorted by date)",
+     "query": "\"S-adic\" AND \"Pisot\"; \"S-adic\" AND (spectrum OR Rauzy)"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "Semantic Scholar citation list",
+     "query": "papers citing Berthé, Steiner and Thuswaldner, arXiv 1410.0331"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "web search",
+     "query": "finite-family counterexample S-adic Pisot conjecture; Rauzy fractal non-tiling S-adic; local Pisot spectral results"
+    },
+    {
+     "date": "2026-12-10",
+     "corpus": "arXiv API (abstracts, newest 25), release-time check",
+     "query": "abs:\"S-adic\" AND (abs:Pisot OR abs:Rauzy OR abs:spectrum)"
+    }
+   ],
+   "closestPriorWork": "none found beyond the framework papers",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "search of limited scope; the spectral type of this schedule is open"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Berthé, Steiner and Thuswaldner (2019), Geometry, dynamics, and arithmetic of S-adic shifts, Annales de l'Institut Fourier 69",
+   "usedFor": "exact statement of Conjecture 3.5, Remark 3.6 and Theorem 3.1",
+   "readWhat": "Section 3 of arXiv 1410.0331v5",
+   "evidenceLocator": "https://arxiv.org/abs/1410.0331v5",
+   "date": "2026-12-10"
+  },
+  {
+   "citation": "Arnoux, Berthé, Minervino, Steiner and Thuswaldner, Nonstationary Markov partitions and multidimensional continued fraction algorithms, arXiv 2508.16441v2",
+   "usedFor": "exact statement of Conjecture 18.1 and its definitions",
+   "readWhat": "Definitions 7.9, 7.11, 12.1, 12.5, 12.6; Lemmas 11.12, 11.13; Theorems 11.14, 12.9; Proposition 12.10; Section 18",
+   "evidenceLocator": "https://arxiv.org/abs/2508.16441v2",
+   "date": "2026-12-10"
+  },
+  {
+   "citation": "Berthé, Steiner, Thuswaldner and Yassawi (2019), Recognizability for sequences of morphisms, Ergodic Theory and Dynamical Systems 39",
+   "usedFor": "unique decomposition",
+   "readWhat": "Theorem 3.1 of arXiv 1705.00167v2",
+   "evidenceLocator": "https://arxiv.org/abs/1705.00167v2",
+   "date": "2026-12-10"
+  },
+  {
+   "citation": "Kittle, Absolute continuity of self similar measures, arXiv 2103.12684v3",
+   "usedFor": "source of the smoothing idea",
+   "readWhat": "method sections",
+   "evidenceLocator": "https://arxiv.org/abs/2103.12684v3",
+   "date": "2026-12-10"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Spectral type of the equal-run schedule",
+   "closingQuestion": "Does the equal-run schedule have pure discrete spectrum?",
+   "triedOrSearched": "Proposition D (information share tends to one); rectangle and smoothing methods shown not to decide it (Section 9.1)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in the abstract and Section 9.3"
+  },
+  {
+   "limitation": "Spectral type of the Theorem A schedule",
+   "closingQuestion": "Is the Theorem A schedule pure discrete at some level (which would refute ABMST Conjecture 18.3)?",
+   "triedOrSearched": "dichotomy recorded in Remark 3.2",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "listed in Section 9.3"
+  },
+  {
+   "limitation": "Theorem B schedule is astronomically large",
+   "closingQuestion": "Is there a spectral counterexample with small explicit parameters?",
+   "triedOrSearched": "smoothing estimate needs a tiny ratio of entropy rate to scale; a sharper estimate could shrink it",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "disclosed in Sections 1.5 and 5; listed in Section 9.3"
+  },
+  {
+   "limitation": "Least runs for the rectangle method",
+   "closingQuestion": "What are the least runs for which a rectangle argument works?",
+   "triedOrSearched": "runs reduced from 600*8^j to 60*8^j; 60 is the least multiple of 6 for which the method's inequalities hold (Remark 3.2)",
+   "estimatedCost": "weeks",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "other methods or a certified overlap computation needed; listed in Section 9.3"
+  },
+  {
+   "limitation": "Strong local Pisot condition",
+   "closingQuestion": "Do the conjectures hold under ABMST Definition 7.11?",
+   "triedOrSearched": "our schedules have no Lyapunov exponents and do not satisfy it (Section 2.2)",
+   "estimatedCost": "research problem",
+   "decision": "OPEN",
+   "cheap": false,
+   "reasonOpen": "stated in Section 2.2"
+  }
+ ],
+ "extensionScout": {
+  "by": "internal AI-assisted review (five-role review, verification review, second-system proof audits, lead)",
+  "date": "2026-12-10",
+  "proposals": [
+   "smaller runs for Theorem A",
+   "linear recurrence and factor balance for sorted images",
+   "information content of the equal runs",
+   "small spectral counterexample"
+  ],
+  "actions": [
+   "runs reduced from 600*8^j to 60*8^j with a new exact check (theorem_a_constants.py)",
+   "Theorem C proved",
+   "Proposition D proved; spectral type stated as open",
+   "declined; stated as open (Section 9.3)"
+  ]
+ }
+}

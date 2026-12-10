@@ -1,0 +1,9 @@
+PASS T0 divisible by 6, so T/2 and 5T/3 are integers at every stage
+PASS a > 0 and g > 0
+PASS copy log-multipliers at most T_j/100 for 1 <= j < 60 (and beyond, as 8^j outgrows j)
+PASS ratio exponents exceed .28 after copies
+PASS x margin > .53 and y margin > .125 for j >= 1
+PASS j >= 1: relative errors 704 exp(-.125 T) < 1/4 since T >= 480
+PASS j = 0: both relative errors < 1/4 (exponents exceed 8, e^8 > 2816)
+PASS coordinate area exp(60(B0-a))/4 exceeds 72 > 32
+T0 = 60   60(B0-a) > 49.88   stage-0 eta exponent 60(B0/2-g) > 8.12

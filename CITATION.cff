@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Two substitutions on three letters that refute two S-adic Pisot conjectures"
+abstract: "Unrefereed research candidate. A rectangle inside one Rauzy subtile, and torus fibres that are not points. A substitution rewrites each letter as a word; applying a sequence of substitutions builds long words whose letter counts are governed by products of integer matrices. Two published conjectures, Conjecture 3.5 of Berthé, Steiner and Thuswaldner (Annales de l'Institut Fourier, 2019) and Conjecture 18.1 of Arnoux, Berthé, Minervino, Steiner and Thuswaldner (arXiv 2508.16441), predict that under balance or contraction hypotheses on these matrices the symbolic system is a torus rotation in disguise and its Rauzy fractal tiles the plane. An earlier Evidence Press release (DOI 10.5281/zenodo.25058668) refuted both with infinitely many substitutions on two letters and left open whether finitely many substitutions on three or more letters suffice. (1) Theorem A (tiling fails). Two fixed substitutions d and e on three letters have incidence matrices D = U^2 and E = (U - I)^6 U^-2 for one symmetric integer matrix U, so they commute. With runs of 60*8^j copies of d and 100*8^j copies of e (and short prefix copies for recurrence), every hypothesis of both conjectures holds, yet the Rauzy subtile of the letter 0 contains a rectangle of area at least e^49/4 > 10^20, while a lattice cell has area 3.80... < 32. The rectangle is more than 10^19 times the area of a lattice cell, so neither predicted tiling exists. The proof is elementary; its inequalities are checked in exact rational arithmetic. (2) Theorem B (spectrum not purely discrete). A second, explicit schedule over the same two substitutions also satisfies every hypothesis. It is astronomically large: its building blocks are compositions of about 10^34 elementary substitutions, repeated 10^200 and about 10^235 times inside one stage. Its eigenvalues are computed exactly, but the invariant measure does not concentrate on single points over the torus (cylinder bound m^(-9/10+o(1))), for every choice of letter orders. (3) Theorem C (sorted images). When every image lists its letters in increasing order, the system of Theorem B is linearly recurrent and factor balanced and has a nonzero singular continuous spectral component. (4) Proposition D (equal runs). For the equal-run schedule that first suggested the matrices, at most exp(O(sqrt(log m))) words of length 2m+1 occur over one torus phase, so the torus explains asymptotically all of the logarithmic information in long words; the spectral type of this schedule is open. Scope: The two conjectures fail as stated. Their uniform forms (balance with one constant along returns, uniformly contracting finite families) remain theorems of the earlier release, and the schedules here necessarily violate uniformity. Theorem A makes no spectral claim. The schedule of Theorem B is astronomically large and is disclosed as such. Open: the spectral type of the equal-run schedule and of the Theorem A schedule, a spectral counterexample with small parameters, and whether the conjectures hold under the strong local Pisot condition. The programs check finite statements only (identities, exact inequalities and the indexing of the schedule); the theorems rest on the written proofs. Unrefereed candidate."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25068130"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25068130"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25068129"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/two-substitutions-refute-s-adic-pisot-conjectures"
+url: "https://evidencepress.org/releases/two-substitutions-refute-s-adic-pisot-conjectures/"
+license:
+  - CC0-1.0
+  - MIT
+license-url: "https://github.com/ipitchford/two-substitutions-refute-s-adic-pisot-conjectures/blob/main/LICENSE.md"
+keywords:
+  - "symbolic dynamics"
+  - "S-adic sequences"
+  - "substitutions"
+  - "Pisot conjecture"
+  - "Rauzy fractal"
+  - "tiling"
+  - "pure discrete spectrum"
+  - "singular continuous spectrum"
+  - "counterexample"
+  - "exact rational arithmetic"
+preferred-citation:
+  type: article
+  title: "Two substitutions on three letters that refute two S-adic Pisot conjectures"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25068130"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"
